@@ -1,0 +1,131 @@
+{
+  "kirchenmusik": {
+    "title": "Kirchenmusik & Chöre",
+    "intro": "In Eschwege singen und musizieren Kinder, Jugendliche und Erwachsene. Die Chöre und Ensembles gestalten Gottesdienste, Konzerte und Musikalische Vespern.",
+    "lead": "Bezirkskantor Maximilian Göllner & Profilkantorin Juliane Baumann-Kremzow",
+    "groups": [
+      {
+        "name": "Kantorei Eschwege",
+        "summary": "Die 1953 gegründete Kantorei gestaltet Gottesdienste musikalisch und führt Oratorien auf.",
+        "url": "https://ekeschwege.de/musik/kantorei/"
+      },
+      {
+        "name": "Kantoreijugend Eschwege",
+        "summary": "Jugendliche von 14 bis 20 Jahren singen mit der Kantorei und wirken an eigenen Projekten und gemeinsamen Aufführungen mit.",
+        "url": "https://ekeschwege.de/musik/kantorei/"
+      },
+      {
+        "name": "Kammerchor der Kantorei Eschwege",
+        "summary": "Das Ensemble singt vor allem klassische A-cappella-Musik von der Renaissance bis zur Gegenwart.",
+        "url": "https://ekeschwege.de/musik/kantorei/"
+      },
+      {
+        "name": "Cantatekreis Eschwege",
+        "summary": "Der gemischte Chor singt geistliche und weltliche Lieder, kleinere Motetten und Kantaten in Gottesdiensten und bei Veranstaltungen der Gemeinde.",
+        "url": "https://ekeschwege.de/musik/kantorei/"
+      },
+      {
+        "name": "Eschweger Kurrende",
+        "summary": "Die Kleine Kurrende singt ab vier Jahren, die Kurrende I in der 1. und 2. Klasse und die Kurrende II in der 3. bis 5. Klasse. Der Jugendchor steht Jugendlichen ab der 6. Klasse offen. Ansprechpartnerin ist Profilkantorin Juliane Baumann-Kremzow.",
+        "url": "https://ekeschwege.de/musik/kantorei/"
+      },
+      {
+        "name": "Landeskinderkantorei der EKKW",
+        "summary": "Erfahrene junge Sängerinnen und Sänger aus kirchlichen Kinderchören können auf Empfehlung ihrer Chorleitung zusätzlich an Probenwochenenden und Konzerten der Landeskinderkantorei mitwirken.",
+        "url": "https://ekeschwege.de/musik/kantorei/"
+      },
+      {
+        "name": "Posaunenchor Eschwege",
+        "summary": "Der 1892 gegründete Chor begleitet Gottesdienste und spielt bei Konzerten und in Altenheimen. Spezialkantor Andreas Batram leitet den Chor. Im Vorposaunenchor erhalten Jungbläserinnen und Jungbläser zusätzliche Förderung.",
+        "url": "https://ekeschwege.de/musik/posaunenchor/"
+      },
+      {
+        "name": "GospelCross",
+        "summary": "Der Gospelchor der Kreuzkirche wirkt bei Gottesdiensten mit.",
+        "url": "https://ekeschwege.de/musik/gospelchor/"
+      },
+      {
+        "name": "Flötenensemble NeuberinBand(e)",
+        "summary": "Im Blockflötenorchester der Marktkirche musizieren mehrere Generationen unter der Leitung von Heike Neuber. Das Repertoire reicht von geistlicher Musik bis zu Werken der Moderne.",
+        "url": "https://ekeschwege.de/musik/floetenensemble-neuberinbande/"
+      },
+      {
+        "name": "Ten Sing",
+        "summary": "Die Kreuzkirche arbeitet bei der Jugendarbeit Ten Sing mit dem CVJM zusammen.",
+        "url": "https://ekeschwege.de/kirchen/kreuzkirche/"
+      },
+      {
+        "name": "Musikalische Vespern",
+        "summary": "Die musikalischen Andachten laden in der Marktkirche zum Wochenausklang ein. Musik regionaler und eingeladener Ensembles wechselt sich mit Lesungen, Stille und Gebet ab.",
+        "url": "https://ekeschwege.de/musik/musikalische-vespern/"
+      }
+    ]
+  },
+  "kitas": {
+    "title": "Evangelische Kindertagesstätten",
+    "intro": "Vier evangelische Kindertagesstätten in Eschwege bieten Betreuung vor dem Schuleintritt. Drei Häuser haben eine Krippe. Die Kita Mauerstraße bietet zusätzlich einen Hort.",
+    "items": [
+      {
+        "name": "Kindertagesstätte Am Schwanenteich",
+        "address": "Jardin-de-Saint-Mandé 4, 37269 Eschwege",
+        "phone": "05651 50830",
+        "summary": "Susanne Roth-Graulich leitet die Kita mit zwei Krippengruppen und drei Gruppen für Kinder ab drei Jahren. Betreuungszeiten Montag bis Freitag in der Krippe 7:15–15:30 Uhr, in der Kita 7:15–16:30 Uhr.",
+        "url": "https://ekeschwege.de/kitas/am-schwanenteich/"
+      },
+      {
+        "name": "Kindertagesstätte Kreuzkirche",
+        "address": "Augustastr. 34, 37269 Eschwege",
+        "phone": "05651 21110",
+        "summary": "Nadine Böhm und Selin Ostermann leiten die Kita mit einer Krippengruppe und drei Gruppen für Kinder ab drei Jahren. Betreuungszeiten Montag bis Freitag in der Krippe 7:30–15:30 Uhr, in der Kita 7:15–17:00 Uhr.",
+        "url": "https://ekeschwege.de/kitas/kreuzkirche/"
+      },
+      {
+        "name": "Kindertagesstätte Mauerstraße",
+        "address": "Mauerstraße 48, 37269 Eschwege",
+        "phone": "05651 3602",
+        "summary": "Silke Koch leitet die Kita mit vier Gruppen für Kinder ab drei Jahren und einem Hort. Die Kita betreut von 7:15 bis 16:30 Uhr, der Hort während der Schulzeit von 13:15 bis 16:30 Uhr und in den Ferien von 7:15 bis 16:30 Uhr.",
+        "url": "https://ekeschwege.de/kitas/kita-mauerstrasse/"
+      },
+      {
+        "name": "Kindertagesstätte Spatzennest",
+        "address": "Akazienweg 15, 37269 Eschwege",
+        "phone": "05651 21120",
+        "summary": "Katrin Rabe leitet die Einrichtung mit einer Krippengruppe, einer Gruppe für Kinder ab drei Jahren und drei altersübergreifenden Gruppen ab zwei Jahren. Krippe und Kita betreuen montags bis freitags von 7:30 bis 16:00 Uhr.",
+        "url": "https://ekeschwege.de/kitas/spatzennest/"
+      }
+    ]
+  },
+  "forum": {
+    "title": "Evangelisches Forum",
+    "summary": "Das Evangelische Forum ist eine Bildungseinrichtung des Kirchenkreises Werra-Meißner. Mit Vorträgen, Seminaren und Gesprächsrunden bietet es Raum für Fragen des Glaubens, der Gesellschaft und der Kultur.",
+    "url": "https://ekeschwege.de/ev-forum/ueber-uns/",
+    "contact_url": "https://ekeschwege.de/ev-forum/kontakt/"
+  },
+  "klinikseelsorge": {
+    "title": "Klinikseelsorge & Grüne Damen",
+    "summary": "Die ökumenische Klinikseelsorge im Klinikum Eschwege bietet Gespräche für Patientinnen und Patienten, Angehörige und Mitarbeitende an. Die Grünen Damen sind ein ehrenamtlicher Besuchsdienst. Klinikpfarrerin Gudrun Kühnemuth leitet den Besuchsdienst und ist unter 05651 821315 erreichbar.",
+    "url": "https://ekeschwege.de/klinikseelsorge/ueber-uns/"
+  },
+  "jugend": {
+    "title": "Kinder- & Jugendarbeit",
+    "summary": "Aktuelle Termine und Einblicke in die evangelische Arbeit mit Kindern und Jugendlichen finden Sie bei WeMeetJu.",
+    "url": "https://www.wemeetju.info/"
+  },
+  "mediathek": [
+    {
+      "name": "Gemeindebriefe",
+      "summary": "Aktuelle und frühere Ausgaben der Gemeindebriefe stehen zum Herunterladen bereit.",
+      "url": "https://ekeschwege.de/mediathek/gemeindebriefe/"
+    },
+    {
+      "name": "Formulare",
+      "summary": "Hier stellt die Gemeinde Formulare zum Herunterladen bereit.",
+      "url": "https://ekeschwege.de/mediathek/formulare/"
+    },
+    {
+      "name": "Podcasts",
+      "summary": "Andachten von Pfarrerinnen, Pfarrern und Prädikantinnen und Prädikanten aus dem Werra-Meißner-Kreis zum Nachhören.",
+      "url": "https://ekeschwege.de/mediathek/podcasts/"
+    }
+  ]
+}

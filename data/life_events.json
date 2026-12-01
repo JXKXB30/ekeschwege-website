@@ -1,0 +1,107 @@
+[
+  {
+    "id": "taufe",
+    "eyebrow": "Willkommen im Leben",
+    "title": "Taufe",
+    "summary": "In der Taufe wird einem Menschen Gottes Liebe zugesprochen. Wenn Sie Ihr Kind taufen lassen möchten oder über Ihre eigene Taufe nachdenken, besprechen wir Ihre Fragen gern mit Ihnen.",
+    "steps": [
+      "Überlegen Sie, in welcher Kirche und zu welcher Zeit Sie die Taufe feiern möchten.",
+      "Fragen Sie im Gemeindebüro oder Pfarramt nach einem Termin und den benötigten Unterlagen.",
+      "Besprechen Sie im Taufgespräch den Ablauf, einen möglichen Taufspruch und bei einer Kindertaufe die Patenschaft."
+    ],
+    "contact_label": "Gemeindebüro in der Rosengasse 1 oder zuständiges Pfarramt",
+    "contact_hint": "Das Gemeindebüro ist dienstags und donnerstags von 8:30 bis 12:30 Uhr geöffnet.",
+    "action_label": "Kontakt & Pfarrämter ansehen",
+    "action_href": "kontakt.html#pfarraemter"
+  },
+  {
+    "id": "konfirmation",
+    "eyebrow": "Den eigenen Glauben entdecken",
+    "title": "Konfirmation",
+    "summary": "In der Konfi-Zeit ist Platz für deine Fragen über Gott, Glauben und das Leben. Bei der Konfirmation empfängst du Gottes Segen für deinen weiteren Weg.",
+    "steps": [
+      "Frag bei deinem Pfarramt nach, wann der nächste Konfi-Jahrgang beginnt.",
+      "Melde dich für die Gruppe an und sag Bescheid, wenn du Fragen zur Taufe hast.",
+      "Besprich mit deiner Gruppe und dem Pfarramt, wie ihr den Konfirmationsgottesdienst feiert."
+    ],
+    "contact_label": "Zuständiges Pfarramt",
+    "contact_hint": "Dort erfährst du den Termin für die Anmeldung und für das erste Treffen.",
+    "action_label": "Pfarramt finden",
+    "action_href": "kontakt.html#pfarraemter"
+  },
+  {
+    "id": "trauung",
+    "eyebrow": "Segen für euren gemeinsamen Weg",
+    "title": "Trauung",
+    "summary": "Bei einer kirchlichen Trauung bittet ihr um Gottes Segen für eure Ehe. Was euch als Paar wichtig ist, findet im Traugespräch und in der Feier Raum.",
+    "steps": [
+      "Überlegt euch einen Wunschtermin und eine Kirche für die Feier.",
+      "Fragt im Gemeindebüro oder im Pfarramt nach der Verfügbarkeit und den benötigten Unterlagen.",
+      "Plant im Traugespräch, welche Musik, Texte und Wünsche in euren Gottesdienst einfließen sollen."
+    ],
+    "contact_label": "Gemeindebüro in der Rosengasse 1 oder zuständiges Pfarramt",
+    "contact_hint": "Das Gemeindebüro ist dienstags und donnerstags von 8:30 bis 12:30 Uhr geöffnet.",
+    "action_label": "Kontakt & Pfarrämter ansehen",
+    "action_href": "kontakt.html#pfarraemter"
+  },
+  {
+    "id": "bestattung",
+    "eyebrow": "Begleitung beim Abschied",
+    "title": "Bestattung",
+    "summary": "Wenn ein Mensch stirbt, kann es schwer sein, die nächsten Schritte zu gehen. Wir begleiten Sie beim Abschied und nehmen uns Zeit für Ihre Erinnerungen und Wünsche.",
+    "steps": [
+      "Sagen Sie dem Bestattungsunternehmen oder dem zuständigen Pfarramt, dass Sie eine kirchliche Trauerfeier wünschen.",
+      "Stimmen Sie Termin und Ort gemeinsam mit dem Bestattungsunternehmen und dem Pfarramt ab.",
+      "Erzählen Sie im Trauergespräch von dem verstorbenen Menschen und besprechen Sie den Ablauf der Feier."
+    ],
+    "contact_label": "Zuständiges Pfarramt oder Gemeindebüro in der Rosengasse 1",
+    "contact_hint": "Auch das Bestattungsunternehmen kann den Kontakt zum Pfarramt aufnehmen.",
+    "action_label": "Pfarramt finden",
+    "action_href": "kontakt.html#pfarraemter"
+  },
+  {
+    "id": "seelsorge",
+    "eyebrow": "Zeit zum Reden",
+    "title": "Seelsorge",
+    "summary": "Manchmal hilft es, wenn jemand zuhört. Wenn Sie Sorgen teilen, über einen Abschied sprechen oder gemeinsam beten möchten, können Sie sich an Ihr Pfarramt wenden.",
+    "steps": [
+      "Bitten Sie Ihr Pfarramt um ein persönliches Gespräch.",
+      "Vereinbaren Sie eine Zeit und einen Ort, an dem Sie in Ruhe sprechen können.",
+      "Sagen Sie im Gespräch, was Sie gerade brauchen und ob Sie sich weitere Begleitung wünschen."
+    ],
+    "contact_label": "Zuständiges Pfarramt",
+    "contact_hint": "Im Klinikum Eschwege können Sie sich direkt an die Klinikseelsorge wenden oder das Pflegepersonal um Vermittlung bitten.",
+    "action_label": "Pfarramt finden",
+    "action_href": "kontakt.html#pfarraemter"
+  },
+  {
+    "id": "patenschein",
+    "eyebrow": "Ein Patenamt übernehmen",
+    "title": "Patenschein",
+    "summary": "Wenn Sie ein Patenamt übernehmen, kann die Taufgemeinde eine Bescheinigung Ihrer Heimatgemeinde erbitten. Das Eschweger Gemeindebüro nimmt Anfragen zum Patenschein entgegen.",
+    "steps": [
+      "Klären Sie mit der Taufgemeinde, ob sie einen Patenschein braucht.",
+      "Fragen Sie im Gemeindebüro nach der Bescheinigung und nennen Sie nach Möglichkeit den Tauftermin.",
+      "Vereinbaren Sie mit dem Büro, wie Sie den Patenschein erhalten, und geben Sie ihn an die Taufgemeinde weiter."
+    ],
+    "contact_label": "Gemeindebüro in der Rosengasse 1",
+    "contact_hint": "Das Gemeindebüro ist dienstags und donnerstags von 8:30 bis 12:30 Uhr geöffnet.",
+    "action_label": "Zum Gemeindebüro",
+    "action_href": "kontakt.html"
+  },
+  {
+    "id": "vermietung",
+    "eyebrow": "Raum für Ihr Vorhaben",
+    "title": "Vermietung",
+    "summary": "Für Anfragen zu Gemeinderäumen oder zum Kirchenkreisbus ist das Kirchenbüro Ost zuständig. Dort erfahren Sie, was zu Ihrem gewünschten Termin verfügbar ist und welche Bedingungen gelten.",
+    "steps": [
+      "Notieren Sie den Wunschtermin und wofür Sie einen Raum oder den Bus benötigen.",
+      "Fragen Sie beim Kirchenbüro Ost nach der Verfügbarkeit.",
+      "Klären Sie die Konditionen und vereinbaren Sie die Übergabe."
+    ],
+    "contact_label": "Kirchenbüro Ost, Kirchstr. 2 in Meinhard",
+    "contact_hint": "Sie erreichen das Kirchenbüro Ost unter 05651 3334690.",
+    "action_label": "Vermietung per E-Mail anfragen",
+    "action_href": "mailto:kirchenbuero.grebendorf@ekkw.de"
+  }
+]

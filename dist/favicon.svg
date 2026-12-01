@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Evangelische Kirche in Eschwege">
+  <path d="M8 60V28C8 14.745 18.745 4 32 4s24 10.745 24 24v32H8Z" fill="#9b351d"/>
+  <path d="M12 56V28C12 16.954 20.954 8 32 8s20 8.954 20 20v28H12Z" fill="none" stroke="#f5eede" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="29.5" y="17" width="5" height="30" rx="1" fill="#f5eede"/>
+  <rect x="21" y="25.5" width="22" height="5" rx="1" fill="#f5eede"/>
+</svg>

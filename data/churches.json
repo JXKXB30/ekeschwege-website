@@ -1,0 +1,154 @@
+[
+  {
+    "slug": "marktkirche",
+    "filename": "marktkirche.html",
+    "name": "Marktkirche St. Dionys",
+    "short_name": "Marktkirche",
+    "venue_filter": "Marktkirche",
+    "district": "Altstadt",
+    "address": "Kirchgasse 3, 37269 Eschwege",
+    "street": "Kirchgasse 3",
+    "image": "marktkirche",
+    "image_alt": "Reich verzierter barocker Orgelprospekt unter dem Gewölbe der Marktkirche",
+    "image_caption": "Marktkirche St. Dionys · Altstadt",
+    "image_position": "50% 45%",
+    "tagline": "Eschweges älteste Kirche liegt mitten in der Altstadt.",
+    "summary": "Der Westturm aus dem 13. Jahrhundert ist der älteste Teil der Marktkirche. Im Inneren fallen der reich verzierte barocke Orgelprospekt und die farbigen Fenster im Chorraum auf. Unter dem Chor liegt die Fürstengruft der hessischen Landgrafen.",
+    "highlights": [
+      "Westturm aus dem 13. Jahrhundert",
+      "Barocker Orgelprospekt von Jost Friedrich Schaeffer",
+      "Fürstengruft unter dem Chorraum"
+    ],
+    "opening_hours": "Laut Tourist-Info ganzjährig täglich von 10 bis 18 Uhr geöffnet.",
+    "accessibility": "Fragen zum barrierefreien Zugang beantwortet das Gemeindebüro.",
+    "directions": "Die Marktkirche liegt nahe dem Marktplatz zwischen den Häusern der Altstadt.",
+    "map_url": "https://www.openstreetmap.org/search?query=Kirchgasse%203%2C%2037269%20Eschwege",
+    "official_url": "https://ekeschwege.de/kirchen/marktkirche/",
+    "extra_link": {
+      "label": "Mehr bei der Tourist-Info",
+      "url": "https://www.werratal-tourismus.de/de/eschwege-und-mehr/sehenswertes/kirchen-tuerme-und-gaerten/kirchen/marktkirche-st-dionys.php"
+    },
+    "parish_office": {
+      "label": "Pfarramt 1 · Bereich Marktkirche",
+      "pastor": "Pfarrerin Sieglinde Repp-Jost",
+      "address": "Bei der Marktkirche 5, 37269 Eschwege",
+      "phone": "05651 3588",
+      "phone_href": "+4956513588",
+      "email": "pfarramt.eschwege1@ekkw.de"
+    }
+  },
+  {
+    "slug": "neustaedter-kirche",
+    "filename": "neustaedter-kirche.html",
+    "name": "Neustädter Kirche St. Katharina",
+    "short_name": "Neustädter Kirche",
+    "venue_filter": "Neustädter Kirche",
+    "district": "Neustadt",
+    "address": "Kirchplatz 7, 37269 Eschwege",
+    "street": "Kirchplatz 7",
+    "image": "neustaedter",
+    "image_alt": "Innenraum der Neustädter Kirche mit roten Pfeilern und gotischem Gewölbe",
+    "image_caption": "Neustädter Kirche St. Katharina · Neustadt",
+    "image_position": "50% 50%",
+    "tagline": "St. Katharina steht auf dem freien Kirchplatz in der Eschweger Neustadt.",
+    "summary": "Die dreischiffige Hallenkirche aus dem 14. Jahrhundert entstand nach dem Vorbild der Marburger Elisabethkirche. Die spätgotische Steinkanzel von 1509 ist mit drei Figurenreliefs geschmückt. Der Kirchturm ist 75 Meter hoch.",
+    "highlights": [
+      "Gotische Hallenkirche",
+      "Steinkanzel von 1509",
+      "75 Meter hoher Kirchturm"
+    ],
+    "opening_hours": "Laut Tourist-Info ganzjährig täglich von 10 bis 17 Uhr geöffnet.",
+    "accessibility": "Fragen zum barrierefreien Zugang beantwortet das Gemeindebüro.",
+    "directions": "Die Kirche steht am Neustädter Kirchplatz, an dem auch der Blaue Stein zu finden ist.",
+    "map_url": "https://www.openstreetmap.org/search?query=Kirchplatz%207%2C%2037269%20Eschwege",
+    "official_url": "https://ekeschwege.de/kirchen/neustaedter-kirche/",
+    "extra_link": {
+      "label": "Mehr bei der Tourist-Info",
+      "url": "https://www.werratal-tourismus.de/de/eschwege-und-mehr/sehenswertes/kirchen-tuerme-und-gaerten/kirchen/neustaedter-kirche-st-katharina.php"
+    },
+    "parish_office": {
+      "label": "Pfarramt 2 · Bereich Neustädter Kirche",
+      "pastor": "Pfarrerin Anne Rudolph",
+      "address": "Rosengasse 1, 37269 Eschwege",
+      "phone": "05651 31164",
+      "phone_href": "+49565131164",
+      "email": "pfarramt.eschwege2@ekkw.de"
+    }
+  },
+  {
+    "slug": "kreuzkirche",
+    "filename": "kreuzkirche.html",
+    "name": "Kreuzkirche",
+    "short_name": "Kreuzkirche",
+    "venue_filter": "Kreuzkirche",
+    "district": "Struth",
+    "address": "Rudolf-Clermont-Weg 1, 37269 Eschwege",
+    "street": "Rudolf-Clermont-Weg 1",
+    "image": "kreuzkirche",
+    "image_alt": "Backsteinbau der Kreuzkirche mit Turm, Wiese und Bäumen",
+    "image_caption": "Kreuzkirche · Struth",
+    "image_position": "53% 35%",
+    "tagline": "Kirche und Gemeindehaus auf der Struth.",
+    "summary": "Die heutige Kreuzkirche wurde 1962 und 1963 gebaut. Gemeinsam mit dem Gemeindehaus und der benachbarten Kita bildet sie ein Zentrum auf der Struth. Im Gemeindehaus ist auch der Runde Tisch Struth beheimatet.",
+    "highlights": [
+      "Kirchbau von 1962 und 1963",
+      "Gemeindehaus mit Angeboten für das Quartier",
+      "Gottesdienste für Kinder und Familien"
+    ],
+    "opening_hours": "Besuche sind zu den veröffentlichten Gottesdiensten und Veranstaltungen möglich. Für einen Besuch zu anderer Zeit fragen Sie bitte im Gemeindebüro nach.",
+    "accessibility": "Fragen zum barrierefreien Zugang beantwortet das Gemeindebüro.",
+    "directions": "Die Kirche liegt auf der Struth zwischen Innenstadt und Heuberg. Gemeindehaus und Kita liegen in direkter Nachbarschaft.",
+    "map_url": "https://www.openstreetmap.org/search?query=Rudolf-Clermont-Weg%201%2C%2037269%20Eschwege",
+    "official_url": "https://ekeschwege.de/kirchen/kreuzkirche/",
+    "extra_link": {
+      "label": "Veranstaltungsort im Gemeindekalender",
+      "url": "https://ekeschwege.de/veranstaltungsort/kreuzkirche/"
+    },
+    "parish_office": {
+      "label": "Pfarramt 4 · Bereich Kreuzkirche",
+      "pastor": "Pfarrerin Nicola Feller-Dühr und Pfarrer Christoph Dühr",
+      "address": "Rudolf-Clermont-Weg 1, 37269 Eschwege",
+      "phone": "05651 21819",
+      "phone_href": "+49565121819",
+      "email": "pfarramt.eschwege4@ekkw.de"
+    }
+  },
+  {
+    "slug": "auferstehungskirche",
+    "filename": "auferstehungskirche.html",
+    "name": "Auferstehungskirche",
+    "short_name": "Auferstehungskirche",
+    "venue_filter": "Auferstehungskirche",
+    "district": "Heuberg",
+    "address": "Kastanienweg 8, 37269 Eschwege",
+    "street": "Kastanienweg 8",
+    "image": "auferstehung",
+    "image_alt": "Blick vom Platz der Deutschen Einheit auf das Kirchendach und den Turm der Auferstehungskirche",
+    "image_caption": "Auferstehungskirche · Heuberg",
+    "image_position": "27% 11%",
+    "tagline": "Die Kirche auf dem Heuberg verbindet Gottesdienstraum und Gemeinderaum.",
+    "summary": "Die Auferstehungskirche wurde am 19. Juni 1966 eingeweiht. Günther Schaumberg gestaltete die Altarwand und schuf das Passionstriptychon. Die Kirche beherbergt eine englische Orgel von Abbot & Smith aus dem Jahr 1905.",
+    "highlights": [
+      "Altarwand und Passionstriptychon von Günther Schaumberg",
+      "Englische Orgel von 1905",
+      "Grundstein mit der Inschrift „Christus ist auferstanden“"
+    ],
+    "opening_hours": "Besuche sind zu den veröffentlichten Gottesdiensten und Veranstaltungen möglich. Für einen Besuch zu anderer Zeit fragen Sie bitte im Gemeindebüro nach.",
+    "accessibility": "Fragen zum barrierefreien Zugang beantwortet das Gemeindebüro.",
+    "directions": "Die Auferstehungskirche liegt am Kastanienweg auf dem Heuberg. Der Grundstein ist am unteren Eingang zum Gemeinderaum sichtbar.",
+    "map_url": "https://www.openstreetmap.org/search?query=Kastanienweg%208%2C%2037269%20Eschwege",
+    "official_url": "https://ekeschwege.de/kirchen/auferstehungskirche/",
+    "extra_link": {
+      "label": "Veranstaltungsort im Gemeindekalender",
+      "url": "https://ekeschwege.de/veranstaltungsort/auferstehungskirche/"
+    },
+    "parish_office": {
+      "label": "Pfarramt 3 · Bereich Auferstehungskirche",
+      "pastor": "Pfarrer Joachim Meister (bis September 2026). Auskunft zur aktuellen Vertretung gibt das Gemeindebüro.",
+      "address": "Akazienweg 13, 37269 Eschwege",
+      "phone": "05651 21881",
+      "phone_href": "+49565121881",
+      "email": "pfarramt.eschwege3@ekkw.de"
+    }
+  }
+]

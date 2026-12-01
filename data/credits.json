@@ -1,0 +1,44 @@
+{
+  "photos": [
+    {
+      "name": "Marktkirche St. Dionys",
+      "author": "Tilman2007",
+      "file": "Marktkirche_Eschwege_20220301_0031.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+    },
+    {
+      "name": "Neustädter Kirche St. Katharina",
+      "author": "ErwinMeier",
+      "file": "Eschwege_St._Katharina_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+    },
+    {
+      "name": "Kreuzkirche",
+      "author": "GeorgDerReisende",
+      "file": "Kreuzkirche,_3,_Eschwege,_Werra-Meißner-Kreis.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+    },
+    {
+      "name": "Auferstehungskirche",
+      "author": "GeorgDerReisende",
+      "file": "Platz_der_Deutschen_Einheit,_17,_Eschwege,_Werra-Meißner-Kreis.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+    }
+  ],
+  "fonts": [
+    {
+      "name": "Newsreader",
+      "author": "Production Type",
+      "license": "SIL Open Font License 1.1"
+    },
+    {
+      "name": "Plus Jakarta Sans",
+      "author": "Tokotype",
+      "license": "SIL Open Font License 1.1"
+    }
+  ]
+}

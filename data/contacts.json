@@ -1,0 +1,105 @@
+{
+  "leitbild": {
+    "motto": "Geliebt – befreit – engagiert",
+    "intro": "Aus der befreienden Liebe Gottes heraus",
+    "fusion_note": "Zum 1. Januar 2025 haben sich die Kirchengemeinden der Stadtkirche, Kreuzkirche und Auferstehungskirche zur Evangelischen Kirchengemeinde Eschwege zusammengeschlossen.",
+    "pillars": [
+      "feiern wir Gottesdienste",
+      "engagieren wir uns für Kinder und Familien",
+      "laden wir ein zu Stille und Gebet in unseren Innenstadtkirchen",
+      "begeistern wir mit Musik und fördern Nachwuchs",
+      "trösten und begleiten wir in der Seelsorge"
+    ]
+  },
+  "gemeindebuero": {
+    "title": "Gemeindebüro",
+    "location": "Gemeindehaus Rosengasse",
+    "address": "Rosengasse 1, 37269 Eschwege",
+    "hours": "Dienstag und Donnerstag, 8:30–12:30 Uhr",
+    "management": "Pfr. Joachim Meister (bis September 2026). Zur aktuellen Geschäftsführung gibt das Gemeindebüro Auskunft.",
+    "staff": "Marina Fidora",
+    "responsibilities": "Das Gemeindebüro nimmt Anfragen zu Taufe, Trauung und Bestattung sowie zu Patenscheinen und Dimissorialen entgegen.",
+    "phone": "",
+    "phone_href": "",
+    "email": "",
+    "map_url": "https://www.openstreetmap.org/search?query=Rosengasse%201%2C%2037269%20Eschwege"
+  },
+  "kirchenbuero_ost": {
+    "title": "Kirchenbüro Ost",
+    "address": "Kirchstr. 2, 37276 Meinhard",
+    "phone": "05651 3334690",
+    "phone_href": "+4956513334690",
+    "email": "kirchenbuero.grebendorf@ekkw.de",
+    "responsibilities": "Das Kirchenbüro Ost nimmt Anfragen zur Vermietung von Gemeinderäumen und des Kirchenkreisbusses entgegen.",
+    "map_url": "https://www.openstreetmap.org/search?query=Kirchstr.%202%2C%2037276%20Meinhard"
+  },
+  "pfarraemter": [
+    {
+      "id": "pfarramt-1",
+      "label": "Pfarramt 1",
+      "area": "Bereich Marktkirche",
+      "church_slug": "marktkirche",
+      "pastor": "Pfarrerin Sieglinde Repp-Jost",
+      "address": "Bei der Marktkirche 5, 37269 Eschwege",
+      "phone": "05651 3588",
+      "phone_href": "+4956513588",
+      "email": "pfarramt.eschwege1@ekkw.de"
+    },
+    {
+      "id": "pfarramt-2",
+      "label": "Pfarramt 2",
+      "area": "Bereich Neustädter Kirche",
+      "church_slug": "neustaedter-kirche",
+      "pastor": "Pfarrerin Anne Rudolph",
+      "address": "Rosengasse 1, 37269 Eschwege",
+      "phone": "05651 31164",
+      "phone_href": "+49565131164",
+      "email": "pfarramt.eschwege2@ekkw.de"
+    },
+    {
+      "id": "pfarramt-3",
+      "label": "Pfarramt 3",
+      "area": "Bereich Auferstehungskirche",
+      "church_slug": "auferstehungskirche",
+      "pastor": "Pfarrer Joachim Meister (bis September 2026). Auskunft zur aktuellen Vertretung gibt das Gemeindebüro.",
+      "address": "Akazienweg 13, 37269 Eschwege",
+      "phone": "05651 21881",
+      "phone_href": "+49565121881",
+      "email": "pfarramt.eschwege3@ekkw.de"
+    },
+    {
+      "id": "pfarramt-4",
+      "label": "Pfarramt 4",
+      "area": "Bereich Kreuzkirche",
+      "church_slug": "kreuzkirche",
+      "pastor": "Pfarrerin Nicola Feller-Dühr und Pfarrer Christoph Dühr",
+      "address": "Rudolf-Clermont-Weg 1, 37269 Eschwege",
+      "phone": "05651 21819",
+      "phone_href": "+49565121819",
+      "email": "pfarramt.eschwege4@ekkw.de"
+    }
+  ],
+  "kirchenvorstand": {
+    "title": "Kirchenvorstand",
+    "summary": "Der Kirchenvorstand der Evangelischen Kirchengemeinde Eschwege stellt seine Mitglieder vor.",
+    "members": [
+      "Katrin Alsleben",
+      "Ulrike Arnold",
+      "Christina Britsch",
+      "Nicola Alexander Ferl",
+      "Astrid Fey",
+      "Gisela Grebenstein",
+      "Dr. Marion Haase",
+      "Caroline Heller",
+      "Hans-Ulrich Kahl",
+      "Thorben Kahl",
+      "Claudia Liebe",
+      "Annette Lieberknecht-Wolf",
+      "Sonja Mann",
+      "Dr. Susanne Rappe-Weber",
+      "Jasmin Schlee",
+      "Rainer Weniger"
+    ],
+    "official_url": "https://ekeschwege.de/kirchenvorstand/"
+  }
+}
