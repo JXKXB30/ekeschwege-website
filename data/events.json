@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-01T19:24:18+01:00",
+  "synced_at": "2026-12-01T21:50:25+01:00",
   "source": "https://ekeschwege.de/wp-json/tribe/events/v1/events",
   "timezone": "Europe/Berlin",
   "events": [
@@ -15,7 +15,8 @@
       "venue": "Marktkirche",
       "church_slug": "marktkirche",
       "category": "Kinder & Familie",
-      "excerpt": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen.",
+      "excerpt": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen. …",
+      "description": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen. Aber sie sind mutig und fassen einen Plan … Wer möchte mit Ben und Lisa Weihnachten retten und beim Krippenspiel mitmachen? Mitmachen können Kinder aller Altersstufen, Eltern, Paten, Großeltern (wir brauchen wieder eine Oma), Freunde und Freundinnen. Wir proben immer dienstags von 17.00 Uhr bis 18.00 Uhr. Insgesamt gibt es vier Termine: 24.11., 01.12., 08.12. (alternativ: 11.12.), 15.12. Die Generalprobe ist am Dienstag, 22. Dezember um 16.00 Uhr! Anmeldung bis zum 15. November bei Pfarrerin Sieglinde Repp-Jost: pfarramt.eschwege1@ekkw.de",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-mit-ben-und-lisa-weihnachten-retten-probe-krippenspiel/2026-12-01/"
     },
     {
@@ -30,7 +31,8 @@
       "venue": "Gemeindehaus Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Gemeindeleben",
-      "excerpt": "„Anker in der Trauer“ ist ein offenes Treffen für alle Erwachsenen, die einen geliebten Menschen verloren haben. Hier tauschen sich Trauernde in einem geschützten Rahmen aus und finden ein offenes Ohr für die eigenen Gefühle und Gedanken.",
+      "excerpt": "„Anker in der Trauer“ ist ein offenes Treffen für alle Erwachsenen, die einen geliebten Menschen verloren haben. Hier tauschen sich Trauernde in einem geschützten Rahmen aus und finden ein offenes Ohr für die eigenen Gefühle und Gedanken. …",
+      "description": "„Anker in der Trauer“ ist ein offenes Treffen für alle Erwachsenen, die einen geliebten Menschen verloren haben. Hier tauschen sich Trauernde in einem geschützten Rahmen aus und finden ein offenes Ohr für die eigenen Gefühle und Gedanken. Es wird geleitet von den Hospizmitarbeiterinnen Gabriele Wicke und Claudia Henkel, außerdem von Manuela Ruhlandt, Alma Stöhr und Elke Appel als Trauerbegleiterinnen. Dauer ca. 1,5 Stunden. Bei Fragen schreiben Sie uns: anker-trauer@gmx.de",
       "url": "https://ekeschwege.de/veranstaltungen/gemeindehaus-kreuzkirche-anker-in-der-trauer/2026-12-02/"
     },
     {
@@ -45,7 +47,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
-      "excerpt": "Nürnberg 1518: Der Holzschnitzer und Künstler Veith Stoß vollendet eines seiner größten Kunstwerke für die Lorenzkirche.",
+      "excerpt": "Nürnberg 1518: Der Holzschnitzer und Künstler Veith Stoß vollendet eines seiner größten Kunstwerke für die Lorenzkirche. …",
+      "description": "Nürnberg 1518: Der Holzschnitzer und Künstler Veith Stoß vollendet eines seiner größten Kunstwerke für die Lorenzkirche. Beeindruckend und bewegend schwebt dort im gotischen Ostchor in einer Rosenkranz-Mandorla eine Darstellung der Verkündigung der Geburt Christi an Maria durch den Erzengel Gabriel. Es lohnt sich, sich mit dieser Darstellung länger zu beschäftigen und in Detailaufnahmen dem nachzusinnen, was uns Engel für eine Botschaft bringen. Gehen Sie den Weg durch den Advent mit uns begleitet von diesen „Engelsgrüßen”.",
       "url": "https://ekeschwege.de/veranstaltungen/engelsgruesse-im-advent-adventsandachten-in-der-kreuzkirche/2026-12-02/"
     },
     {
@@ -60,7 +63,8 @@
       "venue": "Gemeindehaus Rosengasse",
       "church_slug": "",
       "category": "Gemeindeleben",
-      "excerpt": "Zum Geburtstagskaffee sind die „Geburtstagskinder“ (ab 80 Jahren) des letzten Quartals eingeladen zu einem fröhlichen Miteinander mit Kaffee und Kuchen, Gratulation und einem kleinen Geschenk. Die Geburtstagskinder erhalten eine schriftliche Einladung.",
+      "excerpt": "Zum Geburtstagskaffee sind die „Geburtstagskinder“ (ab 80 Jahren) des letzten Quartals eingeladen zu einem fröhlichen Miteinander mit Kaffee und Kuchen, Gratulation und einem kleinen Geschenk. Die Geburtstagskinder erhalten eine schriftliche Einladung. …",
+      "description": "Zum Geburtstagskaffee sind die „Geburtstagskinder“ (ab 80 Jahren) des letzten Quartals eingeladen zu einem fröhlichen Miteinander mit Kaffee und Kuchen, Gratulation und einem kleinen Geschenk. Die Geburtstagskinder erhalten eine schriftliche Einladung. Eine Begleitperson ist willkommen. Damit wir genug Kuchen und Geschenke besorgen können, bitten wir um Anmeldung im Gemeindebüro bei Frau Fidora.",
       "url": "https://ekeschwege.de/veranstaltungen/gemeindehaus-rosengasse-geburtstagskaffee/"
     },
     {
@@ -75,7 +79,8 @@
       "venue": "Gemeindehaus Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Gemeindeleben",
-      "excerpt": "Aufgrund der Vakanzvertretung tritt hier eine leichte Veränderung ein: Für den Termin außerhalb des Gemeindehauses Kreuzkirche gibt es einen Fahrdienst! Wir verabreden ihn telefonisch.",
+      "excerpt": "Aufgrund der Vakanzvertretung tritt hier eine leichte Veränderung ein: Für den Termin außerhalb des Gemeindehauses Kreuzkirche gibt es einen Fahrdienst! Wir verabreden ihn telefonisch. …",
+      "description": "Aufgrund der Vakanzvertretung tritt hier eine leichte Veränderung ein: Für den Termin außerhalb des Gemeindehauses Kreuzkirche gibt es einen Fahrdienst! Wir verabreden ihn telefonisch. Ansonsten freuen wir uns auf gemütliche gemeinsame Nachmittage mit vielen Liedern, lustigen und besinnlichen Themen. Herzliche Einladung!",
       "url": "https://ekeschwege.de/veranstaltungen/frauenkreis-gemeindehaus-kreuzkirche-2/"
     },
     {
@@ -88,9 +93,10 @@
       "start_iso": "2026-12-04T15:00:00+01:00",
       "end_iso": "2026-12-04T17:00:00+01:00",
       "venue": "Gemeindehaus Rosengasse",
-      "church_slug": "",
+      "church_slug": "neustaedter-kirche",
       "category": "Kinder & Familie",
-      "excerpt": "Wer hat Lust auf Krippenspiel an Heiligabend in der Neustädter Kirche? Gesucht werden junge und alte Mitspieler_innen.",
+      "excerpt": "Wer hat Lust auf Krippenspiel an Heiligabend in der Neustädter Kirche? Gesucht werden junge und alte Mitspieler_innen. …",
+      "description": "Wer hat Lust auf Krippenspiel an Heiligabend in der Neustädter Kirche? Gesucht werden junge und alte Mitspieler_innen. Erstes Treffen am Freitag, 4. Dezember. Weitere Probentermine werden gemeinsam besprochen. Generalprobe ist am 23. Dezember 2026. Mitwirkung bei dem Gottesdienst an Heiligabend um 17.00 Uhr in der Neustädter Kirche. Informationen und Anmeldung bei Pfarrerin Anne Rudolph, Telefon 05651 31164 (AB) oder anne.rudolph@ekkw.de",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-mitspieler_innen-fuer-krippenspiel-gesucht/"
     },
     {
@@ -105,7 +111,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Kinder & Familie",
-      "excerpt": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden.",
+      "excerpt": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden. …",
+      "description": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden. Und deswegen erwartet Euch ein spannendes und lustiges Krippenspiel, zu dessen Proben und Aufführung wir Euch, die Kinder im Alter von 5 bis 14 Jahren, herzlich einladen! Die Probentermine findet Ihr oben angegeben. Wer einmal einen Probentermin verpassen muss, kann dennoch gerne mitspielen. Dankbar sind wir möglichst für eine Voranmeldung durch Eure Eltern: Telefon 05651 21819, E-Mail: pfarramt.eschwege4@ekkw.de. So können wir besser planen, wie viele Rollen unsere Krippenspiel-Autorinnen vorsehen müssen. Auf Euch freuen sich „alle Jahre wieder“: Euer Krippenspiel-Team und Pfarrerehepaar Feller-Dühr\n\nFreitag, 30.10., 6.11., 27.11., 4.12., jeweils ab 16.00 Uhr Montag, 30.11., 7.12., 14.12., 21.12., jeweils ab 16.00 Uhr Dienstag, 22.12., 16.00 Uhr Generalprobe Donnerstag, 24.12., 16.00 Uhr Krippenspie",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-unerwartete-gaeste-an-der-krippe/2026-12-04/"
     },
     {
@@ -121,6 +128,7 @@
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
       "excerpt": "Kathrin Beyer, Katrin Klöpfel und Team werden diesen Gottesdienst gestalten.",
+      "description": "Kathrin Beyer, Katrin Klöpfel und Team werden diesen Gottesdienst gestalten.",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-danke-gottesdienst-fuer-die-ehrenamtsarbeit-im-kirchenkreis-werra-meissner/"
     },
     {
@@ -135,7 +143,8 @@
       "venue": "Gemeindehaus Rosengasse",
       "church_slug": "",
       "category": "Kirchenmusik",
-      "excerpt": "Susanne Rappe-Weber und Renate Reitemeyer-Schäfer laden zu einem adventlichen Blockflöten-Workshop ein. Am 5. Dezember von 10.00 bis 15.00 Uhr werden im Gemeindehaus Rosengasse mittelschwere Sätze geprobt.",
+      "excerpt": "Susanne Rappe-Weber und Renate Reitemeyer-Schäfer laden zu einem adventlichen Blockflöten-Workshop ein. Am 5. Dezember von 10.00 bis 15.00 Uhr werden im Gemeindehaus Rosengasse mittelschwere Sätze geprobt. …",
+      "description": "Susanne Rappe-Weber und Renate Reitemeyer-Schäfer laden zu einem adventlichen Blockflöten-Workshop ein. Am 5. Dezember von 10.00 bis 15.00 Uhr werden im Gemeindehaus Rosengasse mittelschwere Sätze geprobt. Eine Auswahl davon wird am 6. Dezember um 18.00 Uhr im Gottesdienst zur Eröffnung der Krippenausstellung in der Neustädter Kirche gespielt. Anmeldungen unter Angabe, welche Flöten (außer Sopran) mitgebracht bzw. beherrscht werden, bitte bis zum 5. November an: susanne.rappe-weber@ekkw.de",
       "url": "https://ekeschwege.de/veranstaltungen/blockfloeten-workshop-gemeindehaus-rosengasse/"
     },
     {
@@ -151,6 +160,7 @@
       "church_slug": "auferstehungskirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/auferstehungskirche-gottesdienst-5/"
     },
     {
@@ -165,7 +175,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
-      "excerpt": "Team: Familie…",
+      "excerpt": "Team: Familie",
+      "description": "Team: Familie",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-himmlischer-familienwirbel-zum-nikolausfest/"
     },
     {
@@ -180,7 +191,8 @@
       "venue": "Neustädter Kirche",
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
-      "excerpt": "anschließend gemütliches Beisammensein in der Kirche…",
+      "excerpt": "anschließend gemütliches Beisammensein in der Kirche",
+      "description": "anschließend gemütliches Beisammensein in der Kirche",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-gottesdienst-zur-eroeffnung-der-krippenausstellung-mit-der-gruppe-blasarahopur-floetenmusik-ohne-grenzen/"
     },
     {
@@ -195,7 +207,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Kinder & Familie",
-      "excerpt": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden.",
+      "excerpt": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden. …",
+      "description": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden. Und deswegen erwartet Euch ein spannendes und lustiges Krippenspiel, zu dessen Proben und Aufführung wir Euch, die Kinder im Alter von 5 bis 14 Jahren, herzlich einladen! Die Probentermine findet Ihr oben angegeben. Wer einmal einen Probentermin verpassen muss, kann dennoch gerne mitspielen. Dankbar sind wir möglichst für eine Voranmeldung durch Eure Eltern: Telefon 05651 21819, E-Mail: pfarramt.eschwege4@ekkw.de. So können wir besser planen, wie viele Rollen unsere Krippenspiel-Autorinnen vorsehen müssen. Auf Euch freuen sich „alle Jahre wieder“: Euer Krippenspiel-Team und Pfarrerehepaar Feller-Dühr\n\nFreitag, 30.10., 6.11., 27.11., 4.12., jeweils ab 16.00 Uhr Montag, 30.11., 7.12., 14.12., 21.12., jeweils ab 16.00 Uhr Dienstag, 22.12., 16.00 Uhr Generalprobe Donnerstag, 24.12., 16.00 Uhr Krippenspie",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-unerwartete-gaeste-an-der-krippe/2026-12-07/"
     },
     {
@@ -210,7 +223,8 @@
       "venue": "Neustädter Kirche",
       "church_slug": "neustaedter-kirche",
       "category": "Gemeindeleben",
-      "excerpt": "Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. Jeden Nachmittag gibt es eine kleine musikalische Überraschung und am Freitag ein Programm für Kinder.",
+      "excerpt": "Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. Jeden Nachmittag gibt es eine kleine musikalische Überraschung und am Freitag ein Programm für Kinder. …",
+      "description": "Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. Jeden Nachmittag gibt es eine kleine musikalische Überraschung und am Freitag ein Programm für Kinder.\n\nMONNTAG | 07.12. | 17.30 UHR | Überraschung DIENSTAG | 08.12. | 17.30 UHR | Adventliche Orgelmusik mit Lars Zimmermann MITTWOCH | 09.12. | 17.30 UHR | Flötengruppe der Volkshochschule Eschwege DONNERSTAG | 10.12. | 17.30 UHR | Flötengruppe der FBS FREITAG | 11.12. | 17.30 UHR | Familiennachmittag: Vorlesen von Advents-und Weihnachtsgeschichten bei Plätzchen und Kerzenschein SAMSTAG | 12.12. | 17.30 UHR | Musikalischer Abendausklang mit Max Göllner",
       "url": "https://ekeschwege.de/veranstaltungen/krippenausstellung-neustaedter-kirche/2026-12-07/"
     },
     {
@@ -225,7 +239,8 @@
       "venue": "Neustädter Kirche",
       "church_slug": "neustaedter-kirche",
       "category": "Kirchenmusik",
-      "excerpt": "17.30 Uhr: Adventliche Orgelmusik mit Lars Zimmermann. Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen.",
+      "excerpt": "17.30 Uhr: Adventliche Orgelmusik mit Lars Zimmermann. Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. …",
+      "description": "Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. Jeden Nachmittag gibt es eine kleine musikalische Überraschung und am Freitag ein Programm für Kinder.\n\nMONNTAG | 07.12. | 17.30 UHR | Überraschung DIENSTAG | 08.12. | 17.30 UHR | Adventliche Orgelmusik mit Lars Zimmermann MITTWOCH | 09.12. | 17.30 UHR | Flötengruppe der Volkshochschule Eschwege DONNERSTAG | 10.12. | 17.30 UHR | Flötengruppe der FBS FREITAG | 11.12. | 17.30 UHR | Familiennachmittag: Vorlesen von Advents-und Weihnachtsgeschichten bei Plätzchen und Kerzenschein SAMSTAG | 12.12. | 17.30 UHR | Musikalischer Abendausklang mit Max Göllner",
       "url": "https://ekeschwege.de/veranstaltungen/krippenausstellung-neustaedter-kirche/2026-12-08/"
     },
     {
@@ -240,7 +255,8 @@
       "venue": "Marktkirche",
       "church_slug": "marktkirche",
       "category": "Kinder & Familie",
-      "excerpt": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen.",
+      "excerpt": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen. …",
+      "description": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen. Aber sie sind mutig und fassen einen Plan … Wer möchte mit Ben und Lisa Weihnachten retten und beim Krippenspiel mitmachen? Mitmachen können Kinder aller Altersstufen, Eltern, Paten, Großeltern (wir brauchen wieder eine Oma), Freunde und Freundinnen. Wir proben immer dienstags von 17.00 Uhr bis 18.00 Uhr. Insgesamt gibt es vier Termine: 24.11., 01.12., 08.12. (alternativ: 11.12.), 15.12. Die Generalprobe ist am Dienstag, 22. Dezember um 16.00 Uhr! Anmeldung bis zum 15. November bei Pfarrerin Sieglinde Repp-Jost: pfarramt.eschwege1@ekkw.de",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-mit-ben-und-lisa-weihnachten-retten-probe-krippenspiel/2026-12-08/"
     },
     {
@@ -255,7 +271,8 @@
       "venue": "Neustädter Kirche",
       "church_slug": "neustaedter-kirche",
       "category": "Kirchenmusik",
-      "excerpt": "17.30 Uhr: Flötengruppe der Volkshochschule Eschwege. Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen.",
+      "excerpt": "17.30 Uhr: Flötengruppe der Volkshochschule Eschwege. Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. …",
+      "description": "Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. Jeden Nachmittag gibt es eine kleine musikalische Überraschung und am Freitag ein Programm für Kinder.\n\nMONNTAG | 07.12. | 17.30 UHR | Überraschung DIENSTAG | 08.12. | 17.30 UHR | Adventliche Orgelmusik mit Lars Zimmermann MITTWOCH | 09.12. | 17.30 UHR | Flötengruppe der Volkshochschule Eschwege DONNERSTAG | 10.12. | 17.30 UHR | Flötengruppe der FBS FREITAG | 11.12. | 17.30 UHR | Familiennachmittag: Vorlesen von Advents-und Weihnachtsgeschichten bei Plätzchen und Kerzenschein SAMSTAG | 12.12. | 17.30 UHR | Musikalischer Abendausklang mit Max Göllner",
       "url": "https://ekeschwege.de/veranstaltungen/krippenausstellung-neustaedter-kirche/2026-12-09/"
     },
     {
@@ -270,7 +287,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
-      "excerpt": "Nürnberg 1518: Der Holzschnitzer und Künstler Veith Stoß vollendet eines seiner größten Kunstwerke für die Lorenzkirche.",
+      "excerpt": "Nürnberg 1518: Der Holzschnitzer und Künstler Veith Stoß vollendet eines seiner größten Kunstwerke für die Lorenzkirche. …",
+      "description": "Nürnberg 1518: Der Holzschnitzer und Künstler Veith Stoß vollendet eines seiner größten Kunstwerke für die Lorenzkirche. Beeindruckend und bewegend schwebt dort im gotischen Ostchor in einer Rosenkranz-Mandorla eine Darstellung der Verkündigung der Geburt Christi an Maria durch den Erzengel Gabriel. Es lohnt sich, sich mit dieser Darstellung länger zu beschäftigen und in Detailaufnahmen dem nachzusinnen, was uns Engel für eine Botschaft bringen. Gehen Sie den Weg durch den Advent mit uns begleitet von diesen „Engelsgrüßen”.",
       "url": "https://ekeschwege.de/veranstaltungen/engelsgruesse-im-advent-adventsandachten-in-der-kreuzkirche/2026-12-09/"
     },
     {
@@ -285,7 +303,8 @@
       "venue": "Neustädter Kirche",
       "church_slug": "neustaedter-kirche",
       "category": "Kirchenmusik",
-      "excerpt": "17.30 Uhr: Flötengruppe der FBS. Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen.",
+      "excerpt": "17.30 Uhr: Flötengruppe der FBS. Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. …",
+      "description": "Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. Jeden Nachmittag gibt es eine kleine musikalische Überraschung und am Freitag ein Programm für Kinder.\n\nMONNTAG | 07.12. | 17.30 UHR | Überraschung DIENSTAG | 08.12. | 17.30 UHR | Adventliche Orgelmusik mit Lars Zimmermann MITTWOCH | 09.12. | 17.30 UHR | Flötengruppe der Volkshochschule Eschwege DONNERSTAG | 10.12. | 17.30 UHR | Flötengruppe der FBS FREITAG | 11.12. | 17.30 UHR | Familiennachmittag: Vorlesen von Advents-und Weihnachtsgeschichten bei Plätzchen und Kerzenschein SAMSTAG | 12.12. | 17.30 UHR | Musikalischer Abendausklang mit Max Göllner",
       "url": "https://ekeschwege.de/veranstaltungen/krippenausstellung-neustaedter-kirche/2026-12-10/"
     },
     {
@@ -300,7 +319,8 @@
       "venue": "Gemeinderaum Auferstehungskirche",
       "church_slug": "auferstehungskirche",
       "category": "Gemeindeleben",
-      "excerpt": "Gemeinsam mit den Werraland-Wohnstätten treffen wir uns zum adventlichen Beisammensein bei Kaffee und Kuchen und Musik der beliebten Band. Alle sind herzlich willkommen.",
+      "excerpt": "Gemeinsam mit den Werraland-Wohnstätten treffen wir uns zum adventlichen Beisammensein bei Kaffee und Kuchen und Musik der beliebten Band. Alle sind herzlich willkommen. …",
+      "description": "Gemeinsam mit den Werraland-Wohnstätten treffen wir uns zum adventlichen Beisammensein bei Kaffee und Kuchen und Musik der beliebten Band. Alle sind herzlich willkommen. Anmeldung und Informationen bei: Pfarrerin Anne Rudolph Telefon 05651 31164 (AB) E-Mail: anne.rudolph@ekkw.de",
       "url": "https://ekeschwege.de/veranstaltungen/gemeinderaum-auferstehungskirche-gemeindetreff-mit-inklusionscafe/"
     },
     {
@@ -315,7 +335,8 @@
       "venue": "Neustädter Kirche",
       "church_slug": "neustaedter-kirche",
       "category": "Gemeindeleben",
-      "excerpt": "Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. Jeden Nachmittag gibt es eine kleine musikalische Überraschung und am Freitag ein Programm für Kinder.",
+      "excerpt": "Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. Jeden Nachmittag gibt es eine kleine musikalische Überraschung und am Freitag ein Programm für Kinder. …",
+      "description": "Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. Jeden Nachmittag gibt es eine kleine musikalische Überraschung und am Freitag ein Programm für Kinder.\n\nMONNTAG | 07.12. | 17.30 UHR | Überraschung DIENSTAG | 08.12. | 17.30 UHR | Adventliche Orgelmusik mit Lars Zimmermann MITTWOCH | 09.12. | 17.30 UHR | Flötengruppe der Volkshochschule Eschwege DONNERSTAG | 10.12. | 17.30 UHR | Flötengruppe der FBS FREITAG | 11.12. | 17.30 UHR | Familiennachmittag: Vorlesen von Advents-und Weihnachtsgeschichten bei Plätzchen und Kerzenschein SAMSTAG | 12.12. | 17.30 UHR | Musikalischer Abendausklang mit Max Göllner",
       "url": "https://ekeschwege.de/veranstaltungen/krippenausstellung-neustaedter-kirche/2026-12-11/"
     },
     {
@@ -330,7 +351,8 @@
       "venue": "Neustädter Kirche",
       "church_slug": "neustaedter-kirche",
       "category": "Kirchenmusik",
-      "excerpt": "17.30 Uhr: Musikalischer Abendausklang mit Max Göllner. Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen.",
+      "excerpt": "17.30 Uhr: Musikalischer Abendausklang mit Max Göllner. Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. …",
+      "description": "Nach einigen Jahren Pause wollen wir wieder im Chorraum der Neustädter Kirche eine Krippenausstellung zeigen. Jeden Nachmittag gibt es eine kleine musikalische Überraschung und am Freitag ein Programm für Kinder.\n\nMONNTAG | 07.12. | 17.30 UHR | Überraschung DIENSTAG | 08.12. | 17.30 UHR | Adventliche Orgelmusik mit Lars Zimmermann MITTWOCH | 09.12. | 17.30 UHR | Flötengruppe der Volkshochschule Eschwege DONNERSTAG | 10.12. | 17.30 UHR | Flötengruppe der FBS FREITAG | 11.12. | 17.30 UHR | Familiennachmittag: Vorlesen von Advents-und Weihnachtsgeschichten bei Plätzchen und Kerzenschein SAMSTAG | 12.12. | 17.30 UHR | Musikalischer Abendausklang mit Max Göllner",
       "url": "https://ekeschwege.de/veranstaltungen/krippenausstellung-neustaedter-kirche/2026-12-12/"
     },
     {
@@ -346,6 +368,7 @@
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-gottesdienst-zum-abschluss-der-krippenausstellung-mit-posaunenchor-und-orgel/"
     },
     {
@@ -361,6 +384,7 @@
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-gottesdienst-mit-praedikantin-g-vock/"
     },
     {
@@ -375,7 +399,8 @@
       "venue": "Marktkirche",
       "church_slug": "marktkirche",
       "category": "Gottesdienst",
-      "excerpt": "Am zweiten Sonntag im Dezember entzünden weltweit Eltern im Gedenken an ihre verstorbenen Söhne und Töchter ein Licht und stellen die Kerzen in Fensternischen oder auf öffentliche Plätze.",
+      "excerpt": "Am zweiten Sonntag im Dezember entzünden weltweit Eltern im Gedenken an ihre verstorbenen Söhne und Töchter ein Licht und stellen die Kerzen in Fensternischen oder auf öffentliche Plätze. …",
+      "description": "Am zweiten Sonntag im Dezember entzünden weltweit Eltern im Gedenken an ihre verstorbenen Söhne und Töchter ein Licht und stellen die Kerzen in Fensternischen oder auf öffentliche Plätze. Die Evangelische Klinikseelsorge und die Evangelische Kirchengemeinde Eschwege laden an diesem Tag ein zu einer Andacht mit stillem Gedenken mit Musik in der Marktkirche. Eltern können den Namen aufschreiben und eine Kerze anzünden und einer Musik lauschen. Das Gedenken gilt nicht nur Sternenkindern, sondern auch erwachsenen Kindern. Die Liebe stirbt nicht, auch wenn der Tod eines Kindes bereits Jahre zu rück liegt. Bei einer Tasse Tee im Anschluss haben Pfarrerin Gudrun Kühnemuth und Pfarrerin Sieglinde Repp-Jost Zeit für Begegnung und Gespräch. Eingang in die Kirche ist durch das Westportal (AOK). Eine Anmeldung ist nicht erforderlich.",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-andacht-zum-gedenken-an-verstorbene-kinder/"
     },
     {
@@ -390,7 +415,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Kinder & Familie",
-      "excerpt": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden.",
+      "excerpt": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden. …",
+      "description": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden. Und deswegen erwartet Euch ein spannendes und lustiges Krippenspiel, zu dessen Proben und Aufführung wir Euch, die Kinder im Alter von 5 bis 14 Jahren, herzlich einladen! Die Probentermine findet Ihr oben angegeben. Wer einmal einen Probentermin verpassen muss, kann dennoch gerne mitspielen. Dankbar sind wir möglichst für eine Voranmeldung durch Eure Eltern: Telefon 05651 21819, E-Mail: pfarramt.eschwege4@ekkw.de. So können wir besser planen, wie viele Rollen unsere Krippenspiel-Autorinnen vorsehen müssen. Auf Euch freuen sich „alle Jahre wieder“: Euer Krippenspiel-Team und Pfarrerehepaar Feller-Dühr\n\nFreitag, 30.10., 6.11., 27.11., 4.12., jeweils ab 16.00 Uhr Montag, 30.11., 7.12., 14.12., 21.12., jeweils ab 16.00 Uhr Dienstag, 22.12., 16.00 Uhr Generalprobe Donnerstag, 24.12., 16.00 Uhr Krippenspie",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-unerwartete-gaeste-an-der-krippe/2026-12-14/"
     },
     {
@@ -405,7 +431,8 @@
       "venue": "Marktkirche",
       "church_slug": "marktkirche",
       "category": "Kinder & Familie",
-      "excerpt": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen.",
+      "excerpt": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen. …",
+      "description": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen. Aber sie sind mutig und fassen einen Plan … Wer möchte mit Ben und Lisa Weihnachten retten und beim Krippenspiel mitmachen? Mitmachen können Kinder aller Altersstufen, Eltern, Paten, Großeltern (wir brauchen wieder eine Oma), Freunde und Freundinnen. Wir proben immer dienstags von 17.00 Uhr bis 18.00 Uhr. Insgesamt gibt es vier Termine: 24.11., 01.12., 08.12. (alternativ: 11.12.), 15.12. Die Generalprobe ist am Dienstag, 22. Dezember um 16.00 Uhr! Anmeldung bis zum 15. November bei Pfarrerin Sieglinde Repp-Jost: pfarramt.eschwege1@ekkw.de",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-mit-ben-und-lisa-weihnachten-retten-probe-krippenspiel/2026-12-15/"
     },
     {
@@ -420,7 +447,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
-      "excerpt": "Nürnberg 1518: Der Holzschnitzer und Künstler Veith Stoß vollendet eines seiner größten Kunstwerke für die Lorenzkirche.",
+      "excerpt": "Nürnberg 1518: Der Holzschnitzer und Künstler Veith Stoß vollendet eines seiner größten Kunstwerke für die Lorenzkirche. …",
+      "description": "Nürnberg 1518: Der Holzschnitzer und Künstler Veith Stoß vollendet eines seiner größten Kunstwerke für die Lorenzkirche. Beeindruckend und bewegend schwebt dort im gotischen Ostchor in einer Rosenkranz-Mandorla eine Darstellung der Verkündigung der Geburt Christi an Maria durch den Erzengel Gabriel. Es lohnt sich, sich mit dieser Darstellung länger zu beschäftigen und in Detailaufnahmen dem nachzusinnen, was uns Engel für eine Botschaft bringen. Gehen Sie den Weg durch den Advent mit uns begleitet von diesen „Engelsgrüßen”.",
       "url": "https://ekeschwege.de/veranstaltungen/engelsgruesse-im-advent-adventsandachten-in-der-kreuzkirche/2026-12-16/"
     },
     {
@@ -436,6 +464,7 @@
       "church_slug": "marktkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-weg-zur-krippe-mit-der-kita-am-schwanenteich/"
     },
     {
@@ -450,7 +479,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
-      "excerpt": "Pfarrerehepaar Feller-Dühr und Team, GospelCross…",
+      "excerpt": "Pfarrerehepaar Feller-Dühr und Team, GospelCross",
+      "description": "Pfarrerehepaar Feller-Dühr und Team, GospelCross",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-vorweihnachtlicher-gospelgottesdienst/"
     },
     {
@@ -466,6 +496,7 @@
       "church_slug": "auferstehungskirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/auferstehungskirche-gottesdienst-6/"
     },
     {
@@ -481,6 +512,7 @@
       "church_slug": "",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/frau-holle-teich-am-meissner-waldgottesdienst-an-der-schwelle-zum-weihnachtsfest-mit-aussendung-des-friedenslichts-aus-bethlehem/"
     },
     {
@@ -495,7 +527,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Kinder & Familie",
-      "excerpt": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden.",
+      "excerpt": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden. …",
+      "description": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden. Und deswegen erwartet Euch ein spannendes und lustiges Krippenspiel, zu dessen Proben und Aufführung wir Euch, die Kinder im Alter von 5 bis 14 Jahren, herzlich einladen! Die Probentermine findet Ihr oben angegeben. Wer einmal einen Probentermin verpassen muss, kann dennoch gerne mitspielen. Dankbar sind wir möglichst für eine Voranmeldung durch Eure Eltern: Telefon 05651 21819, E-Mail: pfarramt.eschwege4@ekkw.de. So können wir besser planen, wie viele Rollen unsere Krippenspiel-Autorinnen vorsehen müssen. Auf Euch freuen sich „alle Jahre wieder“: Euer Krippenspiel-Team und Pfarrerehepaar Feller-Dühr\n\nFreitag, 30.10., 6.11., 27.11., 4.12., jeweils ab 16.00 Uhr Montag, 30.11., 7.12., 14.12., 21.12., jeweils ab 16.00 Uhr Dienstag, 22.12., 16.00 Uhr Generalprobe Donnerstag, 24.12., 16.00 Uhr Krippenspie",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-unerwartete-gaeste-an-der-krippe/2026-12-21/"
     },
     {
@@ -510,7 +543,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Kinder & Familie",
-      "excerpt": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden.",
+      "excerpt": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden. …",
+      "description": "Auch wenn diesmal weder Weihnachtsmänner noch Rentiere die Szenerie betreten: Unerwartete Gäste werden sich auch in diesem Jahr wieder an der Krippe des Jesuskindes einfinden. Und deswegen erwartet Euch ein spannendes und lustiges Krippenspiel, zu dessen Proben und Aufführung wir Euch, die Kinder im Alter von 5 bis 14 Jahren, herzlich einladen! Die Probentermine findet Ihr oben angegeben. Wer einmal einen Probentermin verpassen muss, kann dennoch gerne mitspielen. Dankbar sind wir möglichst für eine Voranmeldung durch Eure Eltern: Telefon 05651 21819, E-Mail: pfarramt.eschwege4@ekkw.de. So können wir besser planen, wie viele Rollen unsere Krippenspiel-Autorinnen vorsehen müssen. Auf Euch freuen sich „alle Jahre wieder“: Euer Krippenspiel-Team und Pfarrerehepaar Feller-Dühr\n\nFreitag, 30.10., 6.11., 27.11., 4.12., jeweils ab 16.00 Uhr Montag, 30.11., 7.12., 14.12., 21.12., jeweils ab 16.00 Uhr Dienstag, 22.12., 16.00 Uhr Generalprobe Donnerstag, 24.12., 16.00 Uhr Krippenspie",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-unerwartete-gaeste-an-der-krippe/2026-12-22/"
     },
     {
@@ -525,7 +559,8 @@
       "venue": "Marktkirche",
       "church_slug": "marktkirche",
       "category": "Kinder & Familie",
-      "excerpt": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen.",
+      "excerpt": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen. …",
+      "description": "Gerade mal ist das Jesuskind geboren und schon ist sein Leben in Gefahr. Ben und Lisa können es nicht fassen. Aber sie sind mutig und fassen einen Plan … Wer möchte mit Ben und Lisa Weihnachten retten und beim Krippenspiel mitmachen? Mitmachen können Kinder aller Altersstufen, Eltern, Paten, Großeltern (wir brauchen wieder eine Oma), Freunde und Freundinnen. Wir proben immer dienstags von 17.00 Uhr bis 18.00 Uhr. Insgesamt gibt es vier Termine: 24.11., 01.12., 08.12. (alternativ: 11.12.), 15.12. Die Generalprobe ist am Dienstag, 22. Dezember um 16.00 Uhr! Anmeldung bis zum 15. November bei Pfarrerin Sieglinde Repp-Jost: pfarramt.eschwege1@ekkw.de",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-mit-ben-und-lisa-weihnachten-retten-probe-krippenspiel/2026-12-22/"
     },
     {
@@ -541,6 +576,7 @@
       "church_slug": "marktkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-familiengottesdienst-mit-krippenspiel/"
     },
     {
@@ -555,7 +591,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
-      "excerpt": "Pfarrerehepaar Feller-Dühr und Team…",
+      "excerpt": "Pfarrerehepaar Feller-Dühr und Team",
+      "description": "Pfarrerehepaar Feller-Dühr und Team",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-familiengottesdienst-mit-krippenspiel/"
     },
     {
@@ -571,6 +608,7 @@
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-familiengottesdienst-mit-krippenspiel/"
     },
     {
@@ -586,6 +624,7 @@
       "church_slug": "auferstehungskirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/auferstehungskirche-familiengottesdienst/"
     },
     {
@@ -600,7 +639,8 @@
       "venue": "Marktkirche",
       "church_slug": "marktkirche",
       "category": "Gottesdienst",
-      "excerpt": "Ltg.: Max Göllner, (Pfrin. Repp-Jost)…",
+      "excerpt": "Ltg.: Max Göllner, (Pfrin. Repp-Jost)",
+      "description": "Ltg.: Max Göllner, (Pfrin. Repp-Jost)",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-christvesper-mit-kantorei-eschwege/"
     },
     {
@@ -616,6 +656,7 @@
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-christmette/"
     },
     {
@@ -631,6 +672,7 @@
       "church_slug": "auferstehungskirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/auferstehungskirche-christmette/"
     },
     {
@@ -645,7 +687,8 @@
       "venue": "Neustädter Kirche",
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
-      "excerpt": "Ltg.: Max Göllner (Pfrin. Rudolph)…",
+      "excerpt": "Ltg.: Max Göllner (Pfrin. Rudolph)",
+      "description": "Ltg.: Max Göllner (Pfrin. Rudolph)",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-christmette-mit-ehemaligen-der-kantoreijugend/"
     },
     {
@@ -661,6 +704,7 @@
       "church_slug": "marktkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-festgottesdienst-mit-abendmahl/"
     },
     {
@@ -676,6 +720,7 @@
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-weihnachtlicher-singegottesdienst-mit-einem-ensemble-der-choere-des-bezirkskantorats-eschwege/"
     },
     {
@@ -691,6 +736,7 @@
       "church_slug": "marktkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-meditativer-gottesdienst-zum-jahresschluss/"
     },
     {
@@ -706,6 +752,7 @@
       "church_slug": "",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/apostelkirche-oekumenischer-altjahresgottesdienst/"
     },
     {
@@ -721,6 +768,7 @@
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-gottesdienst-zur-jahreslosung-mit-abendmahl/"
     },
     {
@@ -736,6 +784,7 @@
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-gottesdienst-zum-jahresbeginn-mit-abendmahl/"
     },
     {
@@ -751,6 +800,7 @@
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-gottesdienst-mit-praed-gaby-vock/"
     },
     {
@@ -766,6 +816,7 @@
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-gottesdienst/"
     },
     {
@@ -781,6 +832,7 @@
       "church_slug": "marktkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-gottesdienst-mit-pfr-i-r-henning/"
     },
     {
@@ -796,6 +848,7 @@
       "church_slug": "auferstehungskirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/auferstehungskirche-gottesdienst-mit-abendmahl-2/"
     },
     {
@@ -811,6 +864,7 @@
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-gottesdienst-mit-abendmahl-2/"
     },
     {
@@ -825,7 +879,8 @@
       "venue": "Neustädter Kirche",
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
-      "excerpt": "anschließend gemeinsames Essen und Zeit zum Austausch…",
+      "excerpt": "anschließend gemeinsames Essen und Zeit zum Austausch",
+      "description": "anschließend gemeinsames Essen und Zeit zum Austausch",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-gottesdienst-mit-kirchentanz-zur-jahreslosung/"
     },
     {
@@ -841,6 +896,7 @@
       "church_slug": "marktkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-gottesdienst-3/"
     },
     {
@@ -855,7 +911,8 @@
       "venue": "Auferstehungskirche",
       "church_slug": "auferstehungskirche",
       "category": "Gottesdienst",
-      "excerpt": "Christina Britsch und Team…",
+      "excerpt": "Christina Britsch und Team",
+      "description": "Christina Britsch und Team",
       "url": "https://ekeschwege.de/veranstaltungen/auferstehungskirche-interkultureller-gottesdienst/"
     },
     {
@@ -871,6 +928,7 @@
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-himmlischer-familienwirbel/"
     },
     {
@@ -886,6 +944,7 @@
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-gottesdienst/"
     },
     {
@@ -900,7 +959,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
-      "excerpt": "Ehepaare Mihr und Feller-Dühr…",
+      "excerpt": "Ehepaare Mihr und Feller-Dühr",
+      "description": "Ehepaare Mihr und Feller-Dühr",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-salbungs-und-segnungsgottesdienst/"
     },
     {
@@ -916,6 +976,7 @@
       "church_slug": "marktkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-gottesdienst-4/"
     },
     {
@@ -931,6 +992,7 @@
       "church_slug": "auferstehungskirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/auferstehungskirche-gottesdienst-7/"
     },
     {
@@ -946,6 +1008,7 @@
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-vorstellungsgottesdienst-der-konfis/"
     },
     {
@@ -961,6 +1024,7 @@
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-gottesdienst-mit-praedikantin-g-vock/"
     },
     {
@@ -976,6 +1040,7 @@
       "church_slug": "marktkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/marktkirche-gottesdienst-mit-abendmahl-2/"
     },
     {
@@ -991,6 +1056,7 @@
       "church_slug": "auferstehungskirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/auferstehungskirche-gottesdienst-8/"
     },
     {
@@ -1005,7 +1071,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Gemeindeleben",
-      "excerpt": "Vom 22. Februar bis 7. März 2027 verwandelt sich die Kreuzkirche nach dem großen Erfolg in 2019 erneut in eine faszinierende Erlebniswelt: Der „Sinnenpark: Bibel erleben“ nimmt Groß und Klein mit auf eine interaktive 60-minütige Zeitreise.",
+      "excerpt": "Vom 22. Februar bis 7. März 2027 verwandelt sich die Kreuzkirche nach dem großen Erfolg in 2019 erneut in eine faszinierende Erlebniswelt: Der „Sinnenpark: Bibel erleben“ nimmt Groß und Klein mit auf eine interaktive 60-minütige Zeitreise. …",
+      "description": "Vom 22. Februar bis 7. März 2027 verwandelt sich die Kreuzkirche nach dem großen Erfolg in 2019 erneut in eine faszinierende Erlebniswelt: Der „Sinnenpark: Bibel erleben“ nimmt Groß und Klein mit auf eine interaktive 60-minütige Zeitreise. Detailgetreue Kulissen, Hörspiele, Lichteffekte, typische Düfte und sogar kleine Kostproben machen biblische Geschichten und Werte wie Hoffnung, Liebe und Versöhnung greifbar. Ob Schulklassen, Familien, Konfirmanden, Senioren oder Neugierige – die geführten Touren laden alle Generationen dazu ein, barrierefrei und mit allen Sinnen in die Geschichte Jesu einzutauchen.\n\nWerde Teil unseres Teams! Ein so besonderes Projekt lebt vom Mitmachen! Ob Kulissenbau, Requisite, Catering, Technik oder die Begleitung der Gruppen durch die Ausstellungsräume – wir freuen uns über jede helfende Hand! Nehmen Sie einfach Kontakt auf! Oder achten Sie auf demnächst ausliegende Flyer mit weiteren Hinweisen und Terminen. Kontakt und Informationen bei Lissy Sawosch Telefon 0151 70187139 E-Mail: info@sinnenpark-eschwege.de, www.sinnenpark-eschwege.de",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-der-sinnenpark-kommt-wieder-nach-eschwege/"
     },
     {
@@ -1021,6 +1088,7 @@
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-gottesdienst-6/"
     },
     {
@@ -1036,6 +1104,7 @@
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-himmlischer-familienwirbel-2/"
     },
     {
@@ -1051,6 +1120,7 @@
       "church_slug": "neustaedter-kirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/neustaedter-kirche-oekum-gottesdienst-zum-weltgebetstag/"
     },
     {
@@ -1066,6 +1136,7 @@
       "church_slug": "auferstehungskirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/auferstehungskirche-gottesdienst-9/"
     },
     {
@@ -1081,6 +1152,7 @@
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-gottesdienst-6/"
     },
     {
@@ -1095,7 +1167,8 @@
       "venue": "Kreuzkirche",
       "church_slug": "kreuzkirche",
       "category": "Gottesdienst",
-      "excerpt": "Pfarrerehepaar Feller-Dühr und Kita Kreuzkirche…",
+      "excerpt": "Pfarrerehepaar Feller-Dühr und Kita Kreuzkirche",
+      "description": "Pfarrerehepaar Feller-Dühr und Kita Kreuzkirche",
       "url": "https://ekeschwege.de/veranstaltungen/kreuzkirche-familiengottesdienst-zum-palmsonntag/"
     },
     {
@@ -1111,6 +1184,7 @@
       "church_slug": "auferstehungskirche",
       "category": "Gottesdienst",
       "excerpt": "",
+      "description": "",
       "url": "https://ekeschwege.de/veranstaltungen/auferstehungskirche-gottesdienst-10/"
     }
   ]

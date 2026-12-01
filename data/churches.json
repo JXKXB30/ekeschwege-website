@@ -35,7 +35,23 @@
       "phone": "05651 3588",
       "phone_href": "+4956513588",
       "email": "pfarramt.eschwege1@ekkw.de"
-    }
+    },
+    "image_width": 960,
+    "image_height": 639,
+    "facts": [
+      {
+        "label": "Fürstengruft",
+        "value": "1626"
+      },
+      {
+        "label": "Barocker Orgelprospekt",
+        "value": "1677–1679"
+      },
+      {
+        "label": "Chorfenster",
+        "value": "1894–1901"
+      }
+    ]
   },
   {
     "slug": "neustaedter-kirche",
@@ -73,7 +89,23 @@
       "phone": "05651 31164",
       "phone_href": "+49565131164",
       "email": "pfarramt.eschwege2@ekkw.de"
-    }
+    },
+    "image_width": 920,
+    "image_height": 548,
+    "facts": [
+      {
+        "label": "Bauzeit",
+        "value": "14. Jahrhundert"
+      },
+      {
+        "label": "Turmhöhe",
+        "value": "75 Meter"
+      },
+      {
+        "label": "Spätgotische Steinkanzel",
+        "value": "1509"
+      }
+    ]
   },
   {
     "slug": "kreuzkirche",
@@ -87,7 +119,7 @@
     "image": "kreuzkirche",
     "image_alt": "Backsteinbau der Kreuzkirche mit Turm, Wiese und Bäumen",
     "image_caption": "Kreuzkirche · Struth",
-    "image_position": "53% 35%",
+    "image_position": "50% 42%",
     "tagline": "Kirche und Gemeindehaus auf der Struth.",
     "summary": "Die heutige Kreuzkirche wurde 1962 und 1963 gebaut. Gemeinsam mit dem Gemeindehaus und der benachbarten Kita bildet sie ein Zentrum auf der Struth. Im Gemeindehaus ist auch der Runde Tisch Struth beheimatet.",
     "highlights": [
@@ -111,7 +143,23 @@
       "phone": "05651 21819",
       "phone_href": "+49565121819",
       "email": "pfarramt.eschwege4@ekkw.de"
-    }
+    },
+    "image_width": 900,
+    "image_height": 542,
+    "facts": [
+      {
+        "label": "Bauzeit",
+        "value": "1962–1963"
+      },
+      {
+        "label": "Quartier",
+        "value": "Struth"
+      },
+      {
+        "label": "Gemeindehaus",
+        "value": "Treffpunkt des Runden Tischs Struth"
+      }
+    ]
   },
   {
     "slug": "auferstehungskirche",
@@ -123,9 +171,9 @@
     "address": "Kastanienweg 8, 37269 Eschwege",
     "street": "Kastanienweg 8",
     "image": "auferstehung",
-    "image_alt": "Blick vom Platz der Deutschen Einheit auf das Kirchendach und den Turm der Auferstehungskirche",
+    "image_alt": "Sonnige Außenansicht der Auferstehungskirche mit blühendem Kirschbaum und barrierefreier Eingangsrampe",
     "image_caption": "Auferstehungskirche · Heuberg",
-    "image_position": "27% 11%",
+    "image_position": "50% 45%",
     "tagline": "Die Kirche auf dem Heuberg verbindet Gottesdienstraum und Gemeinderaum.",
     "summary": "Die Auferstehungskirche wurde am 19. Juni 1966 eingeweiht. Günther Schaumberg gestaltete die Altarwand und schuf das Passionstriptychon. Die Kirche beherbergt eine englische Orgel von Abbot & Smith aus dem Jahr 1905.",
     "highlights": [
@@ -134,7 +182,7 @@
       "Grundstein mit der Inschrift „Christus ist auferstanden“"
     ],
     "opening_hours": "Besuche sind zu den veröffentlichten Gottesdiensten und Veranstaltungen möglich. Für einen Besuch zu anderer Zeit fragen Sie bitte im Gemeindebüro nach.",
-    "accessibility": "Fragen zum barrierefreien Zugang beantwortet das Gemeindebüro.",
+    "accessibility": "Am Kircheneingang befindet sich eine Rampe. Für weitere Fragen zum barrierefreien Besuch wenden Sie sich bitte an das Gemeindebüro.",
     "directions": "Die Auferstehungskirche liegt am Kastanienweg auf dem Heuberg. Der Grundstein ist am unteren Eingang zum Gemeinderaum sichtbar.",
     "map_url": "https://www.openstreetmap.org/search?query=Kastanienweg%208%2C%2037269%20Eschwege",
     "official_url": "https://ekeschwege.de/kirchen/auferstehungskirche/",
@@ -149,6 +197,22 @@
       "phone": "05651 21881",
       "phone_href": "+49565121881",
       "email": "pfarramt.eschwege3@ekkw.de"
-    }
+    },
+    "image_width": 860,
+    "image_height": 645,
+    "facts": [
+      {
+        "label": "Einweihung",
+        "value": "19. Juni 1966"
+      },
+      {
+        "label": "Passionstriptychon",
+        "value": "Günther Schaumberg"
+      },
+      {
+        "label": "Englische Orgel",
+        "value": "Abbot & Smith, 1905"
+      }
+    ]
   }
 ]

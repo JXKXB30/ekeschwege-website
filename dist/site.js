@@ -12,15 +12,34 @@
     .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   const slugify = value => normalize(value).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const eventUrl = id => id ? `termine.html#termin-${encodeURIComponent(id)}` : 'termine.html';
   const berlinParts = timestamp => Object.fromEntries(
     berlinDateTime.formatToParts(timestamp).map(({ type, value }) => [type, value]),
   );
+  const liveStatus = document.getElementById('live-status');
+  let announcementFrame;
 
-  function webUrl(value) {
+  function announce(message) {
+    if (!liveStatus) return;
+    liveStatus.textContent = '';
+    window.cancelAnimationFrame(announcementFrame);
+    announcementFrame = window.requestAnimationFrame(() => { liveStatus.textContent = message; });
+  }
+
+  function readJson(id) {
+    try {
+      return JSON.parse(document.getElementById(id)?.textContent || 'null');
+    } catch {
+      return null;
+    }
+  }
+
+  function webUrl(value, allowLocalFile = false) {
     if (!value) return '';
     try {
       const url = new URL(value, document.baseURI);
-      return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+      return ['https:', 'http:'].includes(url.protocol) ||
+        (allowLocalFile && location.protocol === 'file:' && url.protocol === 'file:') ? url.href : '';
     } catch {
       return '';
     }
@@ -34,18 +53,18 @@
 
     function setOpen(open, restoreFocus = false) {
       menu.setAttribute('aria-expanded', String(open));
-      menu.textContent = open ? 'Schließen' : 'Menü';
+      menu.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
       navigation.dataset.collapsed = String(!open);
       if (restoreFocus) menu.focus();
     }
 
     setOpen(false);
-    menu.hidden = false;
     menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
     navigation.addEventListener('click', event => {
-      if (event.target.closest('a') && menu.getAttribute('aria-expanded') === 'true') {
-        setOpen(false, true);
-      }
+      const link = event.target.closest('a[href]');
+      if (!link || menu.getAttribute('aria-expanded') !== 'true') return;
+      const samePageAnchor = link.hash && link.href.split('#')[0] === location.href.split('#')[0];
+      setOpen(false, !samePageAnchor);
     });
     document.addEventListener('click', event => {
       if (masthead && !masthead.contains(event.target) && menu.getAttribute('aria-expanded') === 'true') {
@@ -68,7 +87,7 @@
     function update() {
       const offset = window.scrollY;
       masthead?.classList.toggle('is-scrolled', offset > 12);
-      if (button) button.hidden = offset <= 480;
+      button?.classList.toggle('is-visible', offset > 480);
     }
 
     if (masthead && 'ResizeObserver' in window) {
@@ -76,19 +95,29 @@
         document.documentElement.style.setProperty('--masthead-height', `${masthead.offsetHeight}px`);
       }).observe(masthead);
     }
-    button?.addEventListener('click', () => {
-      masthead?.querySelector('.brand')?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-    });
+    if (button) {
+      button.addEventListener('click', () => {
+        focusMain();
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      });
+    }
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('pageshow', update);
     update();
   }
 
+  function focusMain() {
+    const main = document.getElementById('inhalt');
+    if (!main) return;
+    if (!main.hasAttribute('tabindex')) main.tabIndex = -1;
+    main.focus({ preventScroll: true });
+  }
+
   function initFontToggle() {
     const toggle = document.getElementById('font-size-toggle');
+    if (!toggle) return;
     const storageKey = 'ekeschwege_font_large';
-    let large = false;
+    let large = document.documentElement.classList.contains('font-large');
     try {
       large = localStorage.getItem(storageKey) === 'true';
     } catch {
@@ -97,14 +126,12 @@
 
     function apply() {
       document.documentElement.classList.toggle('font-large', large);
-      if (!toggle) return;
       toggle.setAttribute('aria-pressed', String(large));
-      toggle.setAttribute('aria-label', large ? 'Normale Schriftgröße verwenden' : 'Schriftgröße vergrößern');
-      toggle.textContent = large ? 'A' : 'A+';
     }
 
+    toggle.setAttribute('aria-label', 'A+ Größere Schrift');
     apply();
-    toggle?.addEventListener('click', () => {
+    toggle.addEventListener('click', () => {
       large = !large;
       apply();
       try {
@@ -117,98 +144,91 @@
 
   function initSpotlight() {
     const card = document.getElementById('next-service');
-    const data = document.getElementById('next-services-data');
-    if (!card || !data) return;
+    const entries = readJson('next-services-data');
+    const week = [...document.querySelectorAll('.week .event[data-start]')]
+      .map(row => ({ row, start: Date.parse(row.dataset.start) }));
+    if ((!card || !Array.isArray(entries)) && !week.length) return;
 
-    let services;
-    try {
-      const entries = JSON.parse(data.textContent);
-      if (!Array.isArray(entries)) return;
-      services = entries.filter(entry => entry && entry.title)
-        .map(entry => ({ ...entry, start: Date.parse(entry.start_iso) }))
-        .filter(entry => Number.isFinite(entry.start))
-        .sort((a, b) => a.start - b.start);
-    } catch {
-      return;
-    }
-    if (!services.length) return;
-
-    const date = card.querySelector('#next-service-date');
-    const time = card.querySelector('#next-service-time');
-    const title = card.querySelector('#next-service-title');
-    const venue = card.querySelector('#next-service-venue');
-    const link = card.querySelector('#next-service-link');
-    const button = card.querySelector('#next-service-ics');
-    const share = card.querySelector('.share-button');
-    let directions;
+    const services = (Array.isArray(entries) ? entries : []).filter(entry => entry?.title)
+      .map(entry => ({ ...entry, start: Date.parse(entry.start_iso) }))
+      .filter(entry => Number.isFinite(entry.start)).sort((a, b) => a.start - b.start);
+    const date = card?.querySelector('#next-service-date');
+    const time = card?.querySelector('#next-service-time');
+    const title = card?.querySelector('#next-service-title');
+    const venue = card?.querySelector('#next-service-venue');
+    const meta = card?.querySelector('.next-service-meta');
+    const link = card?.querySelector('#next-service-link');
+    const button = card?.querySelector('#next-service-ics');
+    const share = card?.querySelector('.share-button');
+    const directions = card?.querySelector('#next-service-directions');
+    const calendar = 'termine.html?art=Gottesdienst';
     let current;
     let timer;
+
+    function render(service) {
+      if (meta) meta.hidden = !service;
+      for (const element of [date, time, venue, button, share]) {
+        if (element) element.hidden = !service;
+      }
+      if (link) link.href = service?.church_url || calendar;
+      if (title) title.textContent = service?.title || 'Aktuell ist kein weiterer Gottesdienst eingetragen.';
+      if (directions) {
+        const church = churches.includes(service?.church_slug) ? `${service.church_slug}.html` : '';
+        const href = webUrl(service?.map_url, true) || (church ? `${church}#visit-title` : '');
+        directions.hidden = !href;
+        if (href) directions.href = href;
+      }
+      if (!service) return;
+
+      const dateLabel = service.date_label || new Intl.DateTimeFormat('de-DE', {
+        dateStyle: 'long', timeZone: 'Europe/Berlin',
+      }).format(service.start);
+      const { hour, minute } = berlinParts(service.start);
+      const timeLabel = service.time_label || `${hour}:${minute} Uhr`;
+      for (const [element, label] of [[date, dateLabel], [time, timeLabel]]) {
+        if (!element) continue;
+        if (element.textContent !== label) element.textContent = label;
+        if (element.matches('time')) element.dateTime = service.start_iso;
+      }
+      if (venue) venue.textContent = service.venue || '';
+      if (button) {
+        clearButtonFeedback(button);
+        button.setAttribute('aria-label', `In den Kalender: ${service.title}`);
+        Object.assign(button.dataset, {
+          icsId: service.id || '',
+          icsTitle: service.title,
+          icsStart: service.start_iso,
+          icsEnd: service.end_iso || '',
+          icsVenue: service.venue || '',
+          icsUrl: service.source_url || service.url || '',
+          icsDescription: service.excerpt || '',
+        });
+      }
+      if (share) {
+        clearButtonFeedback(share);
+        share.setAttribute('aria-label', `Teilen: ${service.title}`);
+        Object.assign(share.dataset, {
+          shareTitle: service.title,
+          shareText: [dateLabel, timeLabel, service.venue].filter(Boolean).join(' · '),
+          shareUrl: service.share_url || eventUrl(service.id),
+        });
+      }
+    }
 
     function refresh() {
       window.clearTimeout(timer);
       const now = Date.now();
       const next = services.find(service => service.start > now);
-      const service = next || services[services.length - 1];
-      if (service !== current) {
-        current = service;
-        const dateLabel = service.date_label || new Intl.DateTimeFormat('de-DE', {
-          dateStyle: 'long', timeZone: 'Europe/Berlin',
-        }).format(service.start);
-        const { hour, minute } = berlinParts(service.start);
-        const timeLabel = service.time_label || `${hour}:${minute} Uhr`;
-        if (date) {
-          date.textContent = dateLabel;
-          if (date.matches('time')) date.dateTime = service.start_iso;
-        }
-        if (time) {
-          time.textContent = timeLabel;
-          if (time.matches('time')) time.dateTime = service.start_iso;
-        }
-        if (title) title.textContent = service.title;
-        if (venue) venue.textContent = service.venue;
-        if (link) {
-          const church = churches.includes(service.church_slug) ? `${service.church_slug}.html` : '';
-          link.href = service.church_url || church || service.url;
-          if (!service.church_url) link.textContent = church ? 'Kirche & Anfahrt' : 'Zum Gottesdienst';
-          if (church && service.church_url === `${church}#kirchentermine`) {
-            if (!directions) {
-              directions = document.createElement('a');
-              directions.className = 'text-link';
-              directions.textContent = 'Anfahrt zur Kirche';
-              link.after(directions);
-            }
-            directions.href = `${church}#visit-title`;
-            directions.hidden = false;
-          } else if (directions) {
-            directions.hidden = true;
-          }
-        }
-        if (button) {
-          clearButtonFeedback(button);
-          button.setAttribute('aria-label', `${service.title} in den Kalender übernehmen`);
-          Object.assign(button.dataset, {
-            icsTitle: service.title,
-            icsStart: service.start_iso,
-            icsEnd: service.end_iso || '',
-            icsVenue: service.venue || '',
-            icsUrl: service.url || '',
-            icsDescription: service.excerpt || '',
-          });
-        }
-        if (share) {
-          clearButtonFeedback(share);
-          if (share.hasAttribute('aria-label')) {
-            share.setAttribute('aria-label', `${service.title} teilen`);
-          }
-          Object.assign(share.dataset, {
-            shareTitle: service.title,
-            shareText: [dateLabel, timeLabel, service.venue].filter(Boolean).join(' · '),
-            shareUrl: service.url || service.church_url || '',
-          });
-        }
+      if (Array.isArray(entries) && current !== (next || null)) {
+        current = next || null;
+        render(current);
       }
-      if (next && next !== services[services.length - 1]) {
-        timer = window.setTimeout(refresh, Math.min(next.start - now, 2147483647));
+
+      const nextWeek = Math.min(...week.filter(item => item.start > now).map(item => item.start));
+      for (const { row, start } of week) row.hidden = Number.isFinite(nextWeek) && start <= now;
+      const nextUpdate = Math.min(next?.start ?? Infinity, nextWeek);
+      if (Number.isFinite(nextUpdate)) {
+        timer = window.setTimeout(refresh, Math.min(nextUpdate - now, 2147483647));
       }
     }
 
@@ -225,7 +245,6 @@
 
     const categoryChips = [...filters.querySelectorAll('[data-filter-category]')];
     const timeChips = [...filters.querySelectorAll('[data-filter-time]')];
-    const categorySelect = filters.querySelector('#art');
     const venue = filters.querySelector('#ort');
     const search = filters.querySelector('#suche');
     const status = document.getElementById('event-status');
@@ -244,13 +263,14 @@
     }));
     const earliest = rows.map(row => row.date)
       .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date))).sort()[0];
-    const categories = new Map([
-      ...categoryChips.map(chip => chip.dataset.filterCategory),
-      ...Array.from(categorySelect?.options || [], option => option.value),
-    ].map(value => [slugify(value), value]));
+    const categories = new Map(categoryChips.map(({ dataset }) => [
+      slugify(dataset.filterCategory), dataset.filterCategory,
+    ]));
+    const timeframes = ['woche', 'wochenende', 'monat', 'weihnachten'];
     let category = '';
     let timeframe = 'alle';
     let extraVenue;
+    let urlTimer;
 
     function matchesVenue(row, place) {
       return !place || row.venue === place || row.church === place ||
@@ -274,7 +294,20 @@
       const { year, month, day } = berlinParts(Date.now());
       const today = `${year}-${month}-${day}`;
       const reference = earliest > today ? earliest : today;
-      const weekEnd = new Date(Date.parse(reference) + 7 * 86400000).toISOString().slice(0, 10);
+      const stamp = Date.parse(reference);
+      const dateOffset = days => new Date(stamp + days * 86400000).toISOString().slice(0, 10);
+      const weekday = new Date(stamp).getUTCDay();
+      const untilFriday = weekday > 0 && weekday < 5 ? 5 - weekday : 0;
+      const weekendStart = dateOffset(untilFriday);
+      const weekendEnd = dateOffset((7 - weekday) % 7);
+      const weekEnd = dateOffset(7);
+      const matchesTime = {
+        alle: () => true,
+        woche: date => date >= reference && date < weekEnd,
+        wochenende: date => date >= weekendStart && date <= weekendEnd,
+        monat: date => date.slice(0, 7) === reference.slice(0, 7),
+        weihnachten: date => /-12-2[4-6]$/.test(date),
+      }[timeframe];
       const place = slugify(venue?.value);
       const query = normalize(search?.value);
       const terms = query ? query.split(/\s+/) : [];
@@ -282,11 +315,8 @@
       let total = 0;
       let count = 0;
       for (const row of rows) {
-        const matchesTime = timeframe === 'alle' || (row.date >= reference && (
-          timeframe === 'woche' ? row.date < weekEnd : row.date.slice(0, 7) === reference.slice(0, 7)
-        ));
         const matchesContext = matchesVenue(row, place) &&
-          matchesTime && terms.every(term => row.search.includes(term));
+          matchesTime(row.date) && terms.every(term => row.search.includes(term));
         if (matchesContext) {
           total++;
           counts.set(row.category, (counts.get(row.category) || 0) + 1);
@@ -319,33 +349,41 @@
     }
 
     function applyUrl() {
+      window.clearTimeout(urlTimer);
       const params = new URLSearchParams(location.search);
       category = categories.get(slugify(params.get('art'))) || '';
       const time = params.get('zeit');
-      timeframe = ['woche', 'monat'].includes(time) ? time : 'alle';
-      if (categorySelect) categorySelect.value = category;
+      timeframe = timeframes.includes(time) ? time : 'alle';
       setVenue(params.get('ort'));
       if (search) search.value = params.get('q') || '';
       updateResults();
     }
 
-    function commitFilters() {
-      updateResults();
-      const url = new URL(location.href);
-      for (const [key, value] of Object.entries({
-        art: category, ort: venue?.value, zeit: timeframe === 'alle' ? '' : timeframe, q: search?.value.trim(),
-      })) {
-        if (value) url.searchParams.set(key, value);
-        else url.searchParams.delete(key);
+    function syncUrl() {
+      try {
+        const url = new URL(location.href);
+        for (const [key, value] of Object.entries({
+          art: category, ort: venue?.value, zeit: timeframe === 'alle' ? '' : timeframe, q: search?.value.trim(),
+        })) {
+          if (value) url.searchParams.set(key, value);
+          else url.searchParams.delete(key);
+        }
+        if (url.href !== location.href) history.replaceState(history.state, '', url);
+      } catch {
+        // Filtering still works when local browsing blocks URL changes.
       }
-      if (url.href !== location.href) history.replaceState(history.state, '', url);
+    }
+
+    function commitFilters() {
+      window.clearTimeout(urlTimer);
+      updateResults();
+      syncUrl();
     }
 
     function resetFilters() {
       category = '';
       timeframe = 'alle';
       setVenue('');
-      if (categorySelect) categorySelect.value = '';
       if (search) search.value = '';
       commitFilters();
     }
@@ -354,16 +392,16 @@
       const chip = event.target.closest('[data-filter-category], [data-filter-time]');
       if (!chip) return;
       if ('filterCategory' in chip.dataset) category = chip.dataset.filterCategory;
-      else timeframe = chip.dataset.filterTime;
+      else timeframe = timeframes.includes(chip.dataset.filterTime) ? chip.dataset.filterTime : 'alle';
       commitFilters();
     });
     filters.addEventListener('submit', event => event.preventDefault());
-    categorySelect?.addEventListener('change', () => {
-      category = categorySelect.value;
-      commitFilters();
-    });
     venue?.addEventListener('change', commitFilters);
-    search?.addEventListener('input', commitFilters);
+    search?.addEventListener('input', () => {
+      updateResults();
+      window.clearTimeout(urlTimer);
+      urlTimer = window.setTimeout(syncUrl, 250);
+    });
     filters.addEventListener('reset', event => {
       event.preventDefault();
       resetFilters();
@@ -373,7 +411,7 @@
       if (!reset) return;
       event.preventDefault();
       resetFilters();
-      if (empty?.contains(reset) && empty.hidden) (categoryChips[0] || categorySelect || venue || search)?.focus();
+      if (empty?.contains(reset) && empty.hidden) (categoryChips[0] || venue || search)?.focus();
     });
     window.addEventListener('popstate', applyUrl);
     filters.hidden = false;
@@ -413,7 +451,7 @@
     button.replaceChildren(...previous.content);
     if (previous.label === null) button.removeAttribute('aria-label');
     else button.setAttribute('aria-label', previous.label);
-    if (previous.state) button.classList.remove(previous.state);
+    button.classList.remove(previous.state);
     feedback.delete(button);
   }
 
@@ -421,16 +459,25 @@
     clearButtonFeedback(button);
     const content = [...button.childNodes];
     const label = button.getAttribute('aria-label');
-    button.textContent = message;
-    if (label !== null) button.setAttribute('aria-label', message);
-    if (state) button.classList.add(state);
+    if (label === null) button.setAttribute('aria-label', button.textContent.trim());
+
+    const original = document.createElement('span');
+    original.className = 'button-feedback-original';
+    original.append(...content);
+    const confirmation = document.createElement('span');
+    confirmation.className = 'button-feedback';
+    confirmation.setAttribute('aria-hidden', 'true');
+    confirmation.textContent = state === 'is-error' ? 'Fehler' : message;
+    button.replaceChildren(original, confirmation);
+    button.classList.add(state);
     const timer = window.setTimeout(() => clearButtonFeedback(button), 2000);
     feedback.set(button, { content, label, state, timer });
+    announce(message);
   }
 
   async function copyText(value) {
     try {
-      if (navigator.clipboard?.writeText) {
+      if (window.isSecureContext && navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(value);
         return true;
       }
@@ -439,21 +486,39 @@
     }
 
     const previousFocus = document.activeElement;
+    const selection = window.getSelection();
+    const previousRanges = Array.from({ length: selection?.rangeCount || 0 }, (_, index) => selection.getRangeAt(index));
     const field = document.createElement('textarea');
     field.value = value;
-    field.readOnly = true;
-    Object.assign(field.style, { position: 'fixed', inset: '0 auto auto 0', width: '1px', height: '1px', opacity: '0' });
-    document.body.append(field);
+    field.contentEditable = 'true';
+    field.readOnly = false;
+    field.tabIndex = -1;
+    field.inputMode = 'none';
+    Object.assign(field.style, {
+      position: 'fixed', top: '0', left: '0', width: '1px', height: '1px', fontSize: '16px', opacity: '0',
+    });
+    const container = document.querySelector('#detail-modal[open]') || document.body;
+    container.append(field);
     try {
       field.focus({ preventScroll: true });
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(field);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
       field.select();
-      field.setSelectionRange(0, field.value.length);
+      field.setSelectionRange(0, value.length);
       return document.execCommand('copy');
     } catch {
       return false;
     } finally {
       field.remove();
       previousFocus?.focus({ preventScroll: true });
+      if (selection && previousRanges.length) {
+        selection.removeAllRanges();
+        for (const range of previousRanges) selection.addRange(range);
+      }
     }
   }
 
@@ -465,32 +530,41 @@
       event.preventDefault();
       if (pending.has(button)) return;
 
-      const { shareTitle: title, shareText: text, shareUrl } = button.dataset;
-      const url = webUrl(shareUrl);
-      const shareData = { title, text, url: url || undefined };
-      const fallback = url || [title, text].filter(Boolean).join('\n');
-      if (!fallback) return;
+      const { shareTitle: title, shareText: text, shareUrl: rawUrl } = button.dataset;
+      let url;
+      try {
+        const target = new URL(rawUrl || 'termine.html', location.href);
+        const calendar = new URL('termine.html', location.href);
+        const local = target.protocol === calendar.protocol &&
+          target.origin === calendar.origin && target.pathname === calendar.pathname;
+        url = local ? target.href : calendar.href;
+      } catch {
+        showButtonFeedback(button, 'Teilen fehlgeschlagen', 'is-error');
+        return;
+      }
+      const shareData = { title, text, url };
+      const fallback = [[title, text].filter(Boolean).join(' – '), url].filter(Boolean).join('\n');
 
       function report(message, state) {
         if (button.dataset.shareTitle === title && button.dataset.shareText === text &&
-            button.dataset.shareUrl === shareUrl) {
+            button.dataset.shareUrl === rawUrl) {
           showButtonFeedback(button, message, state);
         }
       }
 
       pending.add(button);
       try {
-        if (navigator.share) {
-          try {
+        try {
+          if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
             await navigator.share(shareData);
-            report('Geteilt ✓', 'is-saved');
+            report('Geteilt ✓', 'is-shared');
             return;
-          } catch (error) {
-            if (error?.name === 'AbortError') return;
           }
+        } catch (error) {
+          if (error?.name === 'AbortError') return;
         }
-        if (await copyText(fallback)) report(url ? 'Link kopiert ✓' : 'Kopiert ✓', 'is-copied');
-        else report('Kopieren fehlgeschlagen');
+        if (await copyText(fallback)) report('Kopiert ✓', 'is-copied');
+        else report('Kopieren fehlgeschlagen', 'is-error');
       } finally {
         pending.delete(button);
       }
@@ -505,7 +579,7 @@
       const value = button.dataset.copyText;
       if (!value) return;
       if (await copyText(value)) showButtonFeedback(button, 'Kopiert ✓', 'is-copied');
-      else showButtonFeedback(button, 'Kopieren fehlgeschlagen');
+      else showButtonFeedback(button, 'Kopieren fehlgeschlagen', 'is-error');
     });
   }
 
@@ -515,26 +589,23 @@
     const detail = card?.querySelector('#map-detail');
     if (!detail) return;
 
-    let entries;
-    try {
-      entries = JSON.parse(data.textContent);
-    } catch {
-      return;
-    }
+    const entries = readJson('map-spots-data');
     if (!Array.isArray(entries)) return;
     const spots = new Map(entries.filter(spot => spot?.id && spot.title).map(spot => [spot.id, spot]));
-    const markers = [...card.querySelectorAll('[data-map-spot]')];
+    const controls = [...card.querySelectorAll('[data-map-spot], [data-map-select]')];
+    const controlId = control => control.dataset.mapSpot || control.dataset.mapSelect;
     let active;
 
-    function select(id) {
+    function select(id, render = true) {
       const spot = spots.get(id);
       if (!spot || id === active) return;
       active = id;
-      for (const marker of markers) {
-        const selected = marker.dataset.mapSpot === id;
-        marker.classList.toggle('is-active', selected);
-        marker.setAttribute('aria-pressed', String(selected));
+      for (const control of controls) {
+        const selected = controlId(control) === id;
+        control.classList.toggle('is-active', selected);
+        control.setAttribute('aria-pressed', String(selected));
       }
+      if (!render) return;
 
       const content = document.createDocumentFragment();
       for (const [tag, value] of [
@@ -551,9 +622,18 @@
       const actions = document.createElement('div');
       actions.className = 'map-detail-actions';
       const phone = String(spot.phone_href || '').replace(/[ ().-]/g, '');
+      let detailUrl = '';
+      try {
+        if (spot.detail_url) {
+          const target = new URL(spot.detail_url, location.href);
+          if (!['javascript:', 'data:'].includes(target.protocol)) detailUrl = target.href;
+        }
+      } catch {
+        // A malformed detail URL can be omitted from the selection.
+      }
       for (const [href, label] of [
         [/^\+?\d+$/.test(phone) ? `tel:${phone}` : '', spot.phone || 'Anrufen'],
-        [webUrl(spot.detail_url), spot.detail_label || 'Kirchenseite ansehen'],
+        [detailUrl, spot.detail_label || 'Kirchenseite ansehen'],
         [webUrl(spot.map_url), 'Auf OpenStreetMap öffnen'],
       ]) {
         if (!href) continue;
@@ -567,26 +647,194 @@
       detail.replaceChildren(content);
     }
 
-    for (const marker of markers) {
-      marker.addEventListener('click', () => select(marker.dataset.mapSpot));
-      marker.addEventListener('keydown', event => {
+    for (const control of controls) {
+      control.addEventListener('click', () => select(controlId(control)));
+      if (!control.matches('[data-map-spot]')) continue; // Pills are native buttons.
+      control.addEventListener('keydown', event => {
         if (event.key !== 'Enter' && event.key !== ' ') return;
         event.preventDefault();
-        select(marker.dataset.mapSpot);
+        select(controlId(control));
       });
     }
-    const initial = markers.find(marker => marker.dataset.mapSpot === 'marktkirche') || markers[0];
-    if (initial) select(initial.dataset.mapSpot);
+    const initial = controls.find(control => control.getAttribute('aria-pressed') === 'true') ||
+      controls.find(control => controlId(control) === 'marktkirche') || controls[0];
+    if (initial) select(controlId(initial), !detail.textContent.trim());
+  }
+
+  function initDetailModal() {
+    const dialog = document.getElementById('detail-modal');
+    if (typeof dialog?.showModal !== 'function') return;
+
+    const events = readJson('events-detail-data');
+    const posts = readJson('posts-detail-data');
+    const [eyebrow, title, meta, body, actions] = ['eyebrow', 'title', 'meta', 'body', 'actions']
+      .map(part => document.getElementById(`detail-modal-${part}`));
+    if (!eyebrow || !title || !meta || !body || !actions) return;
+
+    const statusParent = liveStatus?.parentNode;
+    const statusNext = liveStatus?.nextSibling;
+    let returnFocus;
+    let openedHash;
+
+    function addLink(value, label, className = 'text-link', allowLocalFile = false) {
+      const href = webUrl(value, allowLocalFile);
+      if (!href) return;
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      link.className = className;
+      actions.append(link);
+    }
+
+    function addButton(className, label, fields) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = className;
+      button.textContent = label;
+      Object.assign(button.dataset, fields);
+      actions.append(button);
+    }
+
+    function open(data, isEvent, trigger, hash) {
+      if (!data?.title) return false;
+      returnFocus = trigger;
+      openedHash = hash;
+
+      eyebrow.textContent = data.category || (isEvent ? 'Termin' : 'Aktuelles');
+      title.textContent = data.title;
+      let time = data.time_label;
+      if (isEvent && /^\d{1,2}:\d{2} Uhr$/.test(time) && /^\d{1,2}:\d{2}$/.test(data.end_time)) {
+        time = `${time.slice(0, -4)}–${data.end_time} Uhr`;
+      }
+      const details = [data.date_label, isEvent && time, isEvent && data.venue].filter(Boolean).join(' · ');
+      meta.textContent = details;
+      meta.hidden = !details;
+
+      const description = isEvent ? data.description : data.body;
+      const paragraphs = Array.isArray(description) ? description : String(description || '').split(/\r?\n/);
+      body.replaceChildren();
+      for (const paragraph of paragraphs) {
+        if (typeof paragraph !== 'string' || !paragraph.trim()) continue;
+        const element = document.createElement('p');
+        element.textContent = paragraph.trim();
+        body.append(element);
+      }
+
+      actions.replaceChildren();
+      if (isEvent) {
+        addLink(data.church_url, 'Kirche entdecken', 'text-link', true);
+        addLink(data.map_url, 'Anfahrt auf OpenStreetMap');
+        if (data.start_iso) {
+          addButton('ics-button', 'In den Kalender', {
+            icsId: data.id || '',
+            icsTitle: data.title,
+            icsStart: data.start_iso,
+            icsEnd: data.end_iso || '',
+            icsVenue: data.venue || '',
+            icsUrl: data.source_url || '',
+            icsDescription: paragraphs.join('\n\n'),
+          });
+        }
+        addButton('share-button', 'Teilen', {
+          shareTitle: data.title, shareText: details, shareUrl: data.share_url || eventUrl(data.id),
+        });
+      }
+      addLink(data.source_url, 'Original auf ekeschwege.de', 'detail-modal-source');
+
+      if (liveStatus) dialog.append(liveStatus);
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+      dialog.querySelector('[data-close-modal]')?.focus({ preventScroll: true });
+      return true;
+    }
+
+    function openFromHash() {
+      if (location.pathname.split('/').pop() !== 'termine.html') return;
+      const hash = location.hash;
+      if (hash.startsWith('#termin-')) {
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice('#termin-'.length));
+        } catch {
+          return;
+        }
+        const trigger = document.querySelector(`[data-open-event="${CSS.escape(id)}"]`);
+        if (open(events?.[id], true, trigger, hash)) return;
+      }
+      if (openedHash && dialog.open) dialog.close();
+    }
+
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog || event.target.closest('[data-close-modal]')) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      if (statusParent) statusParent.insertBefore(liveStatus, statusNext);
+      if (openedHash && location.hash === openedHash) {
+        try {
+          const url = new URL(location.href);
+          url.hash = '';
+          history.replaceState(history.state, '', url);
+        } catch {
+          // Closing the dialog still works when local browsing blocks URL changes.
+        }
+      }
+      openedHash = undefined;
+      if (returnFocus?.isConnected && returnFocus.getClientRects().length) {
+        returnFocus.focus({ preventScroll: true });
+      } else {
+        focusMain();
+      }
+    });
+    document.addEventListener('click', event => {
+      const trigger = event.target.closest('[data-open-event], [data-open-post]');
+      if (!trigger) return;
+      const { openEvent, openPost } = trigger.dataset;
+      if (open(openEvent ? events?.[openEvent] : posts?.[openPost], Boolean(openEvent), trigger)) {
+        event.preventDefault();
+      }
+    });
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  }
+
+  function initDistrictFinder() {
+    const finder = document.querySelector('.district-finder');
+    const cards = [...document.querySelectorAll('#pfarraemter .pastor-card[data-district]')];
+    if (!finder || !cards.length) return;
+    const buttons = [...finder.querySelectorAll('[data-district-filter]')];
+
+    finder.addEventListener('click', event => {
+      const button = event.target.closest('[data-district-filter]');
+      if (!button) return;
+      const district = slugify(button.dataset.districtFilter);
+      const matches = cards.filter(card => slugify(card.dataset.district) === district);
+      for (const chip of buttons) chip.setAttribute('aria-pressed', String(chip === button));
+      for (const card of cards) {
+        const highlighted = matches.includes(card);
+        card.classList.toggle('is-highlighted', highlighted);
+        card.hidden = matches.length > 0 && !highlighted;
+      }
+      const count = matches.length;
+      const name = button.textContent.trim();
+      announce(count === 0 ? 'Alle Pfarrämter werden angezeigt.' :
+        count === 1 ? `Ein Pfarramt für ${name} wird angezeigt.` : `${count} Pfarrämter für ${name} werden angezeigt.`);
+    });
   }
 
   function downloadCalendarEvent(button) {
-    const { icsTitle: title, icsStart, icsEnd, icsVenue: venue, icsUrl, icsDescription } = button.dataset;
+    const {
+      icsTitle: title, icsStart, icsEnd, icsVenue: venue, icsId, icsSlug, icsUrl, icsDescription,
+    } = button.dataset;
     const start = Date.parse(icsStart);
-    if (!title || !Number.isFinite(start)) return;
+    if (!title || !Number.isFinite(start)) throw new Error('Ungültiger Kalendertermin');
     const parsedEnd = Date.parse(icsEnd);
     const end = parsedEnd > start ? parsedEnd : start + 3600000;
     const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');
-    const identifier = `${start}-${encodeURIComponent(`${title}|${venue || ''}`)}@ekeschwege.de`;
+    const trigger = button.closest('.event, .christmas-item')?.querySelector('[data-open-event]');
+    const id = slugify(icsId || trigger?.dataset.openEvent || icsSlug);
+    const slug = [start, slugify(title).slice(0, 25), slugify(venue).slice(0, 12)].filter(Boolean).join('-');
+    const url = webUrl(icsUrl, true);
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
@@ -609,30 +857,37 @@
       'END:STANDARD',
       'END:VTIMEZONE',
       'BEGIN:VEVENT',
-      `UID:${identifier}`,
+      `UID:${id || slug}@ekeschwege.de`,
       `DTSTAMP:${stamp}`,
       `DTSTART;TZID=Europe/Berlin:${calendarTimestamp(start)}`,
       `DTEND;TZID=Europe/Berlin:${calendarTimestamp(end)}`,
       `SUMMARY:${escapeCalendarText(title)}`,
       `LOCATION:${escapeCalendarText(venue)}`,
-      `DESCRIPTION:${escapeCalendarText(icsDescription)}`,
+      `DESCRIPTION:${escapeCalendarText(icsDescription?.trim() || url)}`,
     ];
-    const url = webUrl(icsUrl);
     if (url) lines.push(`URL:${url}`);
     lines.push('END:VEVENT', 'END:VCALENDAR');
 
     const file = new Blob([`${lines.map(foldCalendarLine).join('\r\n')}\r\n`], {
       type: 'text/calendar;charset=utf-8',
     });
-    const objectUrl = URL.createObjectURL(file);
     const link = document.createElement('a');
+    const objectUrl = URL.createObjectURL(file);
     link.href = objectUrl;
     link.download = `${slugify(title).slice(0, 100) || 'termin'}.ics`;
-    link.hidden = true;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
+    link.tabIndex = -1;
+    link.setAttribute('aria-hidden', 'true');
+    Object.assign(link.style, { position: 'fixed', opacity: '0', pointerEvents: 'none' });
+    const container = button.closest('dialog[open]') || document.body;
+    try {
+      container.append(link);
+      link.click();
+    } finally {
+      window.setTimeout(() => {
+        link.remove();
+        URL.revokeObjectURL(objectUrl);
+      }, 1500);
+    }
 
     showButtonFeedback(button, 'Gespeichert ✓', 'is-saved');
   }
@@ -645,13 +900,17 @@
   initShareButtons();
   initCopyButtons();
   initInteractiveMap();
-  for (const button of document.querySelectorAll('.ics-button, .share-button, .copy-button')) {
-    button.setAttribute('aria-live', 'polite');
-  }
+  initDistrictFinder();
+  initDetailModal();
   document.addEventListener('click', event => {
+    if (event.target.closest('[data-print-page]')) window.print();
     const button = event.target.closest('.ics-button');
     if (!button) return;
     event.preventDefault();
-    downloadCalendarEvent(button);
+    try {
+      downloadCalendarEvent(button);
+    } catch {
+      showButtonFeedback(button, 'Kalenderdatei konnte nicht gespeichert werden.', 'is-error');
+    }
   });
 })();

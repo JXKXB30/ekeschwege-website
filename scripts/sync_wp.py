@@ -64,6 +64,7 @@ VENUE_ALIASES = {
     for alias in (name, *aliases)
 }
 VENUE_SEPARATOR = re.compile(r"\s+[-–—]\s+|:\s+")
+NEUSTAEDTER_TITLE = re.compile(r"\bNeust(?:ä|ae)dter Kirche\b", re.IGNORECASE)
 VENUE_MENTION = re.compile(
     r"(?:\b(?:in|an|im)\s+(?:(?:der|die|dem)\s+)?)"
     r"((?:Gemeindehaus|Gemeinderaum) (?:der )?(?:Kreuzkirche|Auferstehungskirche|Rosengasse)"
@@ -96,7 +97,6 @@ LINK_ARTIFACT = re.compile(
     r"\s*(?:[|/]\s*|[-–—]\s+)?(?<!\w)(?:View|Edit|Weiterlesen|Read more)"
     r"(?:\s*\[[…\s.]+\])?[.!…\s]*$", re.IGNORECASE
 )
-SENTENCE_END = re.compile(r'[.!?…][»“”"’\)\]]*$')
 SENTENCE_BREAK = re.compile(r'[.!?…][»“”"’\)\]]*\s+(?=[„»‚"0-9A-ZÄÖÜ])')
 ABBREVIATION = re.compile(
     r"(?:\b(?:Dr|Prof|Pfr|Pfrin|Präd|Ltg|Nr|ca|u|z|b|bzw|St|[A-Z])|\b\d{1,2})\.$"
@@ -184,6 +184,12 @@ def clean_text(value):
     return " ".join(text_blocks(value))
 
 
+def repair_calendar_wraps(value):
+    for broken, whole in CALENDAR_WORD_WRAPS.items():
+        value = value.replace(broken, whole)
+    return value
+
+
 def without_title(value, *titles):
     for title in sorted(set(titles), key=len, reverse=True):
         if not title:
@@ -209,22 +215,24 @@ def split_sentences(value):
 
 
 def excerpt(value, limit):
+    if len(value) <= limit:
+        return value
+
+    budget = limit - 1
     pieces = []
     for sentence in split_sentences(value):
         candidate = " ".join([*pieces, sentence])
-        if len(candidate) > limit:
+        if len(candidate) + len(" …") > limit:
             break
         pieces.append(sentence)
         if len(pieces) == 2:
             break
-    result = " ".join(pieces) or value
-    if len(result) <= limit and SENTENCE_END.search(result):
-        return result
-    if len(result) >= limit:
-        # Include only words whose following boundary fits before the ellipsis.
-        result = result[:limit] if result[limit - 1].isspace() else result[:limit].rpartition(" ")[0]
-    result = result.rstrip(" ,;:–-")
-    return result + "…" if result else ""
+    if pieces:
+        return " ".join(pieces).rstrip(" …") + " …"
+    result = value[:budget]
+    if not value[budget].isspace() and not result.endswith(" "):
+        result = result.rpartition(" ")[0] or result
+    return result.rstrip(" ,;:–-…") + "…"
 
 
 def classify(title, categories=(), *, post=False, music_program=""):
@@ -310,14 +318,14 @@ def normalize_event(event):
         end = (start.astimezone(timezone.utc) + timedelta(hours=1)).astimezone(BERLIN)
     if end.timestamp() < start.timestamp():
         raise ValueError(f"Event {event['id']}: end date precedes start date")
-    blocks = [without_title(block, title, raw_title) for block in text_blocks(event.get("description"))]
-    body = " ".join(filter(None, blocks))
-    description = without_title(clean_text(event.get("excerpt")), title, raw_title) or body
-    for broken, whole in CALENDAR_WORD_WRAPS.items():
-        description = description.replace(broken, whole)
-    music_program = exhibition_music(title, body, start)
+    blocks = [repair_calendar_wraps(block) for block in text_blocks(event.get("description"))]
+    description = "\n\n".join(blocks)
+    summary = repair_calendar_wraps(without_title(clean_text(event.get("excerpt")), title, raw_title))
+    if not summary:
+        summary = " ".join(filter(None, (without_title(block, title, raw_title) for block in blocks)))
+    music_program = exhibition_music(title, " ".join(blocks), start)
     if music_program:
-        description = f'{music_program.rstrip(".")}. {description}'
+        summary = f'{music_program.rstrip(".")}. {summary}'
     return {
         "id": str(event["id"]),
         "title": title,
@@ -328,9 +336,10 @@ def normalize_event(event):
         "start_iso": start.isoformat(timespec="seconds"),
         "end_iso": end.isoformat(timespec="seconds"),
         "venue": venue,
-        "church_slug": CHURCH_SLUGS.get(venue, ""),
+        "church_slug": "neustaedter-kirche" if NEUSTAEDTER_TITLE.search(raw_title) else CHURCH_SLUGS.get(venue, ""),
         "category": classify(title, event.get("categories") or (), music_program=music_program),
-        "excerpt": excerpt(description, 260),
+        "excerpt": excerpt(summary, 260),
+        "description": description,
         "url": clean_text(event["url"]),
     }
 
@@ -338,9 +347,10 @@ def normalize_event(event):
 def normalize_post(post):
     date = event_time(post["date"], post.get("date_gmt")).date()
     title = clean_text(post["title"]["rendered"])
-    paragraphs = [without_title(block, title) for block in text_blocks(post.get("content", {}).get("rendered"))]
-    body = next(
-        (paragraph for paragraph in paragraphs if paragraph.endswith((".", "!", "?"))),
+    paragraphs = text_blocks(post.get("content", {}).get("rendered"))
+    lead_blocks = (without_title(paragraph, title) for paragraph in paragraphs)
+    lead = next(
+        (block for block in lead_blocks if block.endswith((".", "!", "?"))),
         without_title(clean_text(post.get("excerpt", {}).get("rendered")), title),
     )
     return {
@@ -348,7 +358,8 @@ def normalize_post(post):
         "date": date.isoformat(),
         "date_label": f"{date.day}. {MONTHS[date.month - 1]} {date.year}",
         "title": title,
-        "excerpt": excerpt(body, 220),
+        "excerpt": excerpt(lead, 220),
+        "body": "\n\n".join(paragraphs),
         "category": classify(title, post=True),
         "url": clean_text(post["link"]),
     }

@@ -5,28 +5,86 @@
       "author": "Tilman2007",
       "file": "Marktkirche_Eschwege_20220301_0031.jpg",
       "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+      "local_file": "img/marktkirche.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Marktkirche_Eschwege_20220301_0031.jpg"
     },
     {
       "name": "Neustädter Kirche St. Katharina",
       "author": "ErwinMeier",
       "file": "Eschwege_St._Katharina_02.jpg",
       "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+      "local_file": "img/neustaedter.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Eschwege_St._Katharina_02.jpg"
     },
     {
       "name": "Kreuzkirche",
       "author": "GeorgDerReisende",
       "file": "Kreuzkirche,_3,_Eschwege,_Werra-Meißner-Kreis.jpg",
       "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+      "local_file": "img/kreuzkirche.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kreuzkirche%2C_3%2C_Eschwege%2C_Werra-Mei%C3%9Fner-Kreis.jpg"
     },
     {
       "name": "Auferstehungskirche",
-      "author": "GeorgDerReisende",
-      "file": "Platz_der_Deutschen_Einheit,_17,_Eschwege,_Werra-Meißner-Kreis.jpg",
+      "file": "auferstehung.webp",
+      "local_file": "img/auferstehung.webp",
+      "source_url": "https://ekeschwege.de/kirchen/auferstehungskirche/",
+      "note": "Quelle: ekeschwege.de · Verwendung für die Gemeindevorschau, redaktionelle Freigabe vor Live-Gang"
+    },
+    {
+      "name": "Pfarrerin Sieglinde Repp-Jost",
+      "file": "pfarramt-repp-jost.webp",
+      "local_file": "img/pfarramt-repp-jost.webp",
+      "source_url": "https://ekeschwege.de/pfarrerinnen/",
+      "note": "Quelle: ekeschwege.de · Verwendung für die Gemeindevorschau, redaktionelle Freigabe vor Live-Gang"
+    },
+    {
+      "name": "Pfarrerin Anne Rudolph",
+      "file": "pfarramt-rudolph.webp",
+      "local_file": "img/pfarramt-rudolph.webp",
+      "source_url": "https://ekeschwege.de/pfarrerinnen/",
+      "note": "Quelle: ekeschwege.de · Verwendung für die Gemeindevorschau, redaktionelle Freigabe vor Live-Gang"
+    },
+    {
+      "name": "Pfarrerin Nicola Feller-Dühr",
+      "file": "pfarramt-feller-duehr.webp",
+      "local_file": "img/pfarramt-feller-duehr.webp",
+      "source_url": "https://ekeschwege.de/pfarrerinnen/",
+      "note": "Quelle: ekeschwege.de · Verwendung für die Gemeindevorschau, redaktionelle Freigabe vor Live-Gang"
+    },
+    {
+      "name": "Pfarrer Christoph Dühr",
+      "file": "pfarramt-duehr.webp",
+      "local_file": "img/pfarramt-duehr.webp",
+      "source_url": "https://ekeschwege.de/pfarrerinnen/",
+      "note": "Quelle: ekeschwege.de · Verwendung für die Gemeindevorschau, redaktionelle Freigabe vor Live-Gang"
+    },
+    {
+      "name": "Bezirkskantor Maximilian Göllner",
+      "file": "kantor-goellner.webp",
+      "local_file": "img/kantor-goellner.webp",
+      "source_url": "https://ekeschwege.de/2026/10/herzlich-willkommen-zur-einfuehrung-unseres-neuen-kantors-maximilian-goellner/",
+      "note": "Quelle: ekeschwege.de · Verwendung für die Gemeindevorschau, redaktionelle Freigabe vor Live-Gang"
+    },
+    {
+      "name": "Raum der Stille im Klinikum Eschwege",
+      "file": "raum-der-stille.webp",
+      "local_file": "img/raum-der-stille.webp",
+      "source_url": "https://ekeschwege.de/klinikseelsorge/ueber-uns/",
+      "note": "Quelle: ekeschwege.de · Verwendung für die Gemeindevorschau, redaktionelle Freigabe vor Live-Gang"
+    },
+    {
+      "name": "Vorschaubild Kirche mitten in Eschwege",
+      "author": "Tilman2007",
+      "file": "Marktkirche_Eschwege_20220301_0031.jpg",
       "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+      "local_file": "img/og-eschwege.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Marktkirche_Eschwege_20220301_0031.jpg",
+      "note": "Bearbeitung des Wikimedia-Fotos der Marktkirche mit Bildausschnitt, Farbverlauf und Text."
     }
   ],
   "fonts": [

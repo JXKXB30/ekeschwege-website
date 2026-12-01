@@ -6,16 +6,31 @@ from datetime import datetime
 from html import unescape
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = (ROOT / "dist").resolve()
+BASE_URL = os.environ.get("SITE_BASE_URL", "https://jxkxb30.github.io/ekeschwege-website/").rstrip("/") + "/"
 CHURCH_SLUGS = {"marktkirche", "neustaedter-kirche", "kreuzkirche", "auferstehungskirche"}
 PAGES = (
     "index.html", "termine.html", *sorted(f"{slug}.html" for slug in CHURCH_SLUGS),
     "lebensstationen.html", "gemeindeleben.html", "kontakt.html", "bildnachweise.html",
+    "impressum.html", "404.html",
+)
+SCHEMA_TYPES = {"index.html": "Organization", **{f"{slug}.html": "Church" for slug in CHURCH_SLUGS}}
+DETAIL_PAGES = {*SCHEMA_TYPES, "termine.html"}
+PRELOAD_FONTS = {
+    "fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+    "fonts/newsreader-latin-wght-normal.woff2",
+    "fonts/newsreader-latin-wght-italic.woff2",
+}
+BOOTSTRAP_SCRIPT = (
+    'document.documentElement.classList.add("js");'
+    'try{if(localStorage.getItem("ekeschwege_font_large")==="true")'
+    'document.documentElement.classList.add("font-large");}catch{}'
 )
 LIFE_IDS = {"taufe", "konfirmation", "trauung", "bestattung", "seelsorge", "patenschein", "vermietung"}
 COMMUNITY_IDS = ("kirchenmusik", "kitas", "forum", "klinikseelsorge", "jugend", "mediathek")
@@ -37,6 +52,7 @@ ICS_FIELDS = {
     "title": "title", "start": "start_iso", "end": "end_iso", "venue": "venue",
     "url": "url", "description": "excerpt",
 }
+SPOTLIGHT_FIELDS = {"id", "title", "start_iso", "end_iso", "venue", "church_slug", "url", "excerpt"}
 VOID_ELEMENTS = set("area base br col embed hr img input link meta param source track wbr".split())
 LINK_ASSET_RELS = {
     "stylesheet", "preload", "modulepreload", "prefetch", "icon", "apple-touch-icon",
@@ -169,7 +185,9 @@ class Document(HTMLParser):
 
 class Report:
     def __init__(self):
-        self.errors = {goal: [] for goal in ("Z1", "Z2", "Z4", "Z5", "Z7", "Z8")}
+        self.errors = {
+            f"Z{number}": [] for number in (1, 2, 4, 5, 7, 8, *range(10, 17))
+        }
 
     def check(self, condition, goal, message):
         if not condition:
@@ -207,10 +225,15 @@ def text_fields(value, path=""):
 
 def check_excerpt(record, limit, report, location):
     value = record.get("excerpt")
+    full = normalized(record.get("description") or record.get("body") or "")
+    uncut = bool(full) and normalized(value) == full if isinstance(value, str) else False
     valid = isinstance(value, str) and len(value) <= limit and (
-        not value or (EXCERPT_END.search(value) and not EXCERPT_ARTIFACT.search(value))
+        not value or (
+            not EXCERPT_ARTIFACT.search(value)
+            and ((not value.endswith("…")) if uncut else bool(EXCERPT_END.search(value)))
+        )
     )
-    report.check(valid, "Z1", f"{location} hat einen ungültigen Auszug (max. {limit} Zeichen mit Satzende).")
+    report.check(valid, "Z1", f"{location} hat einen ungültigen Auszug (max. {limit} Zeichen, ohne falsches …).")
 
 
 def check_events(payload, report):
@@ -299,13 +322,14 @@ def check_ics(documents, events, report):
         services = {event["id"]: event for event in events if event["category"] == "Gottesdienst"}
         valid_payload = isinstance(payload, list) and bool(payload) and all(
             isinstance(item, dict)
-            and all(isinstance(item.get(key), str) for key in EVENT_FIELDS)
-            and {key: item[key] for key in EVENT_FIELDS} == services.get(item["id"])
+            and all(isinstance(item.get(key), str) for key in SPOTLIGHT_FIELDS)
+            and all(item[key] == services.get(item["id"], {}).get(key) for key in SPOTLIGHT_FIELDS)
             and all(isinstance(item.get(key), str) and item[key].strip()
                     for key in ("date_label", "time_label", "church_url"))
             for item in payload
         )
-        report.check(valid_payload, "Z2", "#next-services-data muss Gottesdienste aus events.json enthalten.")
+        report.check(valid_payload or payload == [], "Z2",
+                     "#next-services-data darf nur Gottesdienste aus events.json enthalten.")
 
     for doc in documents.values():
         for button in doc.elements:
@@ -316,11 +340,11 @@ def check_ics(documents, events, report):
                 check_ics_button(button, report, location)
 
     featured = home.ids.get("next-service-ics")
-    if report.check(featured and featured.has_class("ics-button") and "hidden" not in featured.attrs,
-                    "Z2", "index.html braucht einen sichtbaren Kalender-Button für den nächsten Gottesdienst."):
+    if report.check(featured and featured.has_class("ics-button")
+                    and ("hidden" in featured.attrs) == (payload == []),
+                    "Z2", "index.html muss den Kalender-Button nur bei vorhandenem Gottesdienst einblenden."):
         if isinstance(payload, list) and payload and isinstance(payload[0], dict):
-            first = payload[0]
-            report.check(all(featured.attrs.get(f"data-ics-{field}") == first.get(key)
+            report.check(all(featured.attrs.get(f"data-ics-{field}") == payload[0].get(key)
                              for field, key in ICS_FIELDS.items()), "Z2",
                          "Der Kalender-Button im Gottesdienst-Hinweis weicht vom ersten JSON-Termin ab.")
 
@@ -337,7 +361,8 @@ def expect_text(doc, value, report):
 def check_completeness(documents, data, report):
     by_name = {path.name: doc for path, doc in documents.items()}
     for name in PAGES:
-        report.check(name in by_name, "Z4", f"dist/{name} fehlt oder ist nicht lesbar.")
+        report.check(name in by_name, "Z16" if name in {"impressum.html", "404.html"} else "Z4",
+                     f"dist/{name} fehlt oder ist nicht lesbar.")
     churches = records(data.get("churches", []), report, "churches.json")
     slugs = [church.get("slug") for church in churches]
     report.check(Counter(slug for slug in slugs if isinstance(slug, str)) == Counter(CHURCH_SLUGS),
@@ -448,8 +473,8 @@ def check_home_upgrades(home, data, report):
             key=lambda post: post["date"], reverse=True,
         )[:3]
         for card, post in zip(cards, latest):
-            report.check(any(item.tag == "a" and item.attrs.get("href") == post.get("url") and item.inside(card)
-                             for item in home.elements), "Z4",
+            report.check(any(is_action_button(item) and item.attrs.get("data-open-post") == str(post.get("id"))
+                             and item.text() == post.get("title") for item in home.descendants(card, "news-trigger")), "Z4",
                          "index.html muss die drei neuesten Beiträge aus posts.json in Reihenfolge zeigen.")
     report.check(any(item.tag == "a" and item.attrs.get("href") == "https://ekeschwege.de/aktuelles/"
                      and item.parent and item.parent.has_class("section-more") for item in home.elements),
@@ -522,7 +547,7 @@ def check_church_upgrades(doc, report):
                  "Z4", f"{doc.path.name} braucht Telefon-Link und E-Mail-Kopierbutton fürs Pfarramt.")
 
 
-def check_event_rows(doc, container, expected, report):
+def check_event_rows(doc, container, expected, report, *, show_excerpt=True):
     if not report.check(container is not None, "Z4", f"{doc.path.name} fehlt die Terminliste."):
         return
     rows = doc.descendants(container, "event")
@@ -533,24 +558,31 @@ def check_event_rows(doc, container, expected, report):
         location = f"{doc.path.name}:{row.line}"
         expected_attrs = {
             "data-category": event["category"], "data-venue": event["venue"],
-            "data-church": event["church_slug"], "data-date": event["date"],
+            "data-church": event["church_slug"], "data-date": event["date"], "data-start": event["start_iso"],
         }
         report.check(row.tag == "li" and all(attrs.get(key) == value for key, value in expected_attrs.items()),
                      "Z4", f"{location} hat fehlende oder falsche Terminfilterdaten.")
         search = attrs.get("data-search", "")
         report.check(search and search == search.lower() and event["title"].lower() in search, "Z4",
                      f"{location} hat fehlende oder falsche Suchdaten.")
+        triggers = doc.descendants(row, "event-trigger")
+        report.check(len(triggers) == 1 and triggers[0].attrs.get("data-open-event") == event["id"],
+                     "Z12", f"{location} braucht einen lokalen Detail-Button für den Termin.")
         buttons = doc.descendants(row, "ics-button")
         if report.check(len(buttons) == 1, "Z2", f"{location} benötigt einen Kalender-Button pro Termin."):
             report.check(all(buttons[0].attrs.get(f"data-ics-{field}") == event[key]
                              for field, key in ICS_FIELDS.items()), "Z2",
                          f"{location} hat Kalenderdaten, die von events.json abweichen.")
         excerpts = [normalized(item.text()) for item in doc.descendants(row, "event-excerpt")]
-        report.check(excerpts == ([event["excerpt"]] if event["excerpt"] else []), "Z4",
+        report.check(excerpts == ([event["excerpt"]] if show_excerpt and event["excerpt"] else []), "Z4",
                      f"{location} zeigt den Terminauszug aus events.json nicht korrekt an.")
         report.check(any(has_share_button(doc, actions)
                          for actions in doc.descendants(row, "event-actions")), "Z4",
                      f"{location} fehlt ein Teilen-Button mit Termindaten in .event-actions.")
+        target = f'termine.html#termin-{quote(event["id"], safe="")}'
+        report.check(any(item.attrs.get("data-share-url") == target
+                         for item in doc.descendants(row, "share-button")),
+                     "Z12", f"{location} teilt eine falsche Terminadresse.")
 
 
 def check_calendar_upgrades(doc, events, report):
@@ -630,9 +662,9 @@ def check_semantics(doc, report):
                  "Z5", f"{file} fehlt die Theme-Farbe #17271f.")
     back = doc.ids.get("back-to-top")
     report.check(back and is_action_button(back) and back.has_class("back-to-top")
-                 and "hidden" in back.attrs and back.attrs.get("aria-label", "").strip()
+                 and "hidden" not in back.attrs and back.attrs.get("aria-label", "").strip()
                  and any(item.tag == "footer" and back.inside(item) for item in elements),
-                 "Z7", f"{file} fehlt der initial ausgeblendete Button #back-to-top im Footer.")
+                 "Z7", f"{file} braucht #back-to-top im Footer mit CSS-gesteuerter Sichtbarkeit.")
     for key in sorted(doc.duplicate_ids):
         report.check(False, "Z5", f"{file} enthält die ID #{key} mehrfach.")
     for element in elements:
@@ -647,8 +679,220 @@ def check_semantics(doc, report):
             meaningful = alt and alt.casefold() not in {"bild", "image", "foto", "photo", "platzhalter"}
             report.check(attrs.get("aria-hidden") == "true" or meaningful, "Z5",
                          f"{location} hat ein Inhaltsbild ohne beschreibenden Alternativtext.")
+            report.check(all(re.fullmatch(r"[1-9][0-9]*", attrs.get(key, "")) for key in ("width", "height")),
+                         "Z15", f"{location} braucht width und height als positive Ganzzahlen.")
+        href = attrs.get("href", "")
+        if element.tag == "a" and href.lstrip().lower().startswith("tel:"):
+            report.check(re.fullmatch(r"tel:\+49[1-9][0-9]+", href), "Z15",
+                         f"{location} hat einen Telefonlink außerhalb des Formats tel:+49.")
     match = LEAKED_MARKUP.search(unescape(doc.markup))
     report.check(not match, "Z5", f"{file} enthält einen geleakten Kommentarabschluss oder „View / Edit“.")
+
+
+def check_page_shell(doc, report):
+    name = doc.path.name
+    head = next((element for element in doc.elements if element.tag == "head"), None)
+    head_items = [element for element in doc.elements if element.parent is head]
+    stylesheet = next((item for item in head_items if item.attrs.get("rel") == "stylesheet"), None)
+    report.check(stylesheet and any(item.tag == "script" and "src" not in item.attrs
+                                    and item.text().strip() == BOOTSTRAP_SCRIPT and item.line < stylesheet.line
+                                    for item in head_items),
+                 "Z10", f"{name} braucht das Schriftgrößen-Skript vor dem Stylesheet.")
+    preloads = {
+        item.attrs.get("href") for item in head_items
+        if item.tag == "link" and item.attrs.get("rel") == "preload" and item.attrs.get("as") == "font"
+        and item.attrs.get("type") == "font/woff2" and "crossorigin" in item.attrs
+    }
+    report.check(PRELOAD_FONTS <= preloads, "Z10", f"{name} fehlen lokale Font-Preloads.")
+    status = doc.ids.get("live-status")
+    report.check(status and status.tag == "div" and status.has_class("sr-only")
+                 and status.attrs.get("role") == "status" and status.attrs.get("aria-live") == "polite",
+                 "Z10", f"{name} fehlt eine zentrale Live-Region.")
+    nav = doc.ids.get("nav-toggle")
+    font = doc.ids.get("font-size-toggle")
+    report.check(nav and "hidden" not in nav.attrs and nav.attrs.get("aria-controls") == "site-nav"
+                 and nav.attrs.get("aria-expanded") == "false" and nav.attrs.get("aria-label") == "Menü öffnen",
+                 "Z10", f"{name} hat einen ungültigen Menübutton.")
+    report.check(font and font.attrs.get("aria-label") == "A+ Größere Schrift"
+                 and font.attrs.get("aria-pressed") == "false" and font.text() == "A+",
+                 "Z10", f"{name} hat einen ungültigen Schriftgrößenbutton.")
+
+    meta = {
+        item.attrs.get("property", item.attrs.get("name")): item.attrs.get("content", "")
+        for item in head_items if item.tag == "meta"
+    }
+    expected = {
+        "og:type": "website", "og:locale": "de_DE", "og:url": BASE_URL + name,
+        "og:image": BASE_URL + "img/og-eschwege.jpg", "og:image:width": "1200",
+        "og:image:height": "630", "twitter:card": "summary_large_image",
+    }
+    for key in ("og:title", "og:description"):
+        report.check(meta.get(key, "").strip(), "Z11", f"{name} fehlt {key}.")
+    for key, value in expected.items():
+        report.check(meta.get(key) == value, "Z11", f"{name} hat ungültige oder fehlende Angaben für {key}.")
+    links = {(item.attrs.get("rel"), item.attrs.get("href")) for item in head_items if item.tag == "link"}
+    report.check({("apple-touch-icon", "apple-touch-icon.png"), ("manifest", "manifest.webmanifest")} <= links,
+                 "Z11", f"{name} fehlt das Apple-Touch-Icon oder das Web-App-Manifest.")
+
+    if name in SCHEMA_TYPES:
+        scripts = [item for item in head_items if item.tag == "script"
+                   and item.attrs.get("type") == "application/ld+json"]
+        report.check(len(scripts) == 1, "Z11", f"{name} braucht einen JSON-LD-Eintrag.")
+        if scripts:
+            try:
+                data = parse_json(scripts[0].text())
+            except ValueError as error:
+                report.check(False, "Z11", f"{name} enthält ungültiges JSON-LD: {error}")
+            else:
+                report.check(isinstance(data, dict) and data.get("@context") == "https://schema.org"
+                             and data.get("@type") == SCHEMA_TYPES[name] and data.get("name"),
+                             "Z11", f"{name} braucht strukturierte Daten vom Typ {SCHEMA_TYPES[name]}.")
+
+    report.check(any(item.tag == "a" and item.attrs.get("href") == "impressum.html"
+                     and item.parent and item.parent.attrs.get("aria-label") == "Rechtliches und Quellen"
+                     for item in doc.elements), "Z16", f"{name} fehlt der lokale Impressum-Link im Footer.")
+
+
+def check_detail_data(doc, report, *, kind, records_by_id):
+    event_detail = kind == "event"
+    script_id = f"{kind}s-detail-data"
+    trigger_class = "event-trigger" if event_detail else "news-trigger"
+    trigger_attr = f"data-open-{kind}"
+    triggers = [item for item in doc.elements if item.has_class(trigger_class)]
+    trigger_ids = {item.attrs.get(trigger_attr) for item in triggers}
+    for trigger in triggers:
+        record = records_by_id.get(trigger.attrs.get(trigger_attr))
+        report.check(is_action_button(trigger) and trigger.parent and trigger.parent.tag == "h3"
+                     and record and trigger.text() == record.get("title"), "Z12",
+                     f"{doc.path.name}:{trigger.line} hat einen ungültigen Detail-Button.")
+    script = doc.ids.get(script_id)
+    if not report.check(script and script.tag == "script" and script.attrs.get("type") == "application/json",
+                        "Z12", f"{doc.path.name} fehlt #{script_id}."):
+        return
+    try:
+        payload = parse_json(script.text())
+    except ValueError as error:
+        report.check(False, "Z12", f"{doc.path.name}: #{script_id} enthält ungültiges JSON: {error}")
+        return
+    if not report.check(isinstance(payload, dict) and payload.keys() == trigger_ids, "Z12",
+                        f"{doc.path.name}: #{script_id} muss genau die angezeigten Detaildaten enthalten."):
+        return
+    common = {"id", "title", "date_label", "category", "source_url"}
+    extras = ({"time_label", "end_time", "venue", "church_slug", "church_url", "map_url",
+               "description", "start_iso", "end_iso", "share_url"} if event_detail else {"body"})
+    for key, item in payload.items():
+        source = records_by_id.get(key, {})
+        body_field, fallback = ("description", "excerpt") if event_detail else ("body", "excerpt")
+        valid = (isinstance(item, dict) and common | extras <= item.keys()
+                 and item["id"] == source.get("id") and item["title"] == source.get("title")
+                 and item["source_url"] == source.get("url")
+                 and item[body_field] == (source.get(body_field) or source.get(fallback))
+                 and (not event_detail or item["share_url"] == f"termine.html#termin-{quote(key, safe='')}"))
+        report.check(valid, "Z12", f"{doc.path.name}: Detaildaten zu {key} weichen von der Quelle ab.")
+
+
+def check_detail_pages(documents, data, events, report):
+    event_records = {event["id"]: event for event in events}
+    posts = data.get("posts", {}).get("posts")
+    post_records = {str(post.get("id")): post for post in posts if isinstance(post, dict)} if isinstance(posts, list) else {}
+    calendar = documents.get(DIST / "termine.html")
+    for path, doc in documents.items():
+        if path.name in DETAIL_PAGES:
+            dialog = doc.ids.get("detail-modal")
+            parts = [doc.ids.get(f"detail-modal-{suffix}") for suffix in ("title", "eyebrow", "meta", "body", "actions")]
+            report.check(dialog and dialog.tag == "dialog" and dialog.has_class("detail-modal")
+                         and dialog.attrs.get("aria-labelledby") == "detail-modal-title"
+                         and all(part and part.inside(dialog) for part in parts)
+                         and any(is_action_button(item) and "data-close-modal" in item.attrs
+                                 for item in doc.descendants(dialog, "modal-close")),
+                         "Z12", f"{path.name} fehlt ein vollständiger lokaler Detaildialog.")
+            check_detail_data(doc, report, kind="event", records_by_id=event_records)
+        if path.name == "index.html":
+            check_detail_data(doc, report, kind="post", records_by_id=post_records)
+        for button in (item for item in doc.elements if item.has_class("share-button")):
+            target = button.attrs.get("data-share-url", "")
+            if not target and button.attrs.get("id") == "next-service-share" and "hidden" in button.attrs:
+                continue
+            match = re.fullmatch(r"termine\.html#(termin-.+)", target)
+            row = calendar.ids.get(unquote(match[1])) if calendar and match else None
+            report.check(is_action_button(button) and row and row.has_class("event"),
+                         "Z12", f"{path.name}:{button.line} teilt keinen lokalen Kalendertermin.")
+
+
+def check_calendar_phase_three(doc, home, events, report):
+    christmas = [event for event in events if event["date"][5:] in ("12-24", "12-25", "12-26")]
+    eve = [event for event in christmas if event["date"].endswith("-12-24")]
+    if doc:
+        filters = doc.ids.get("event-filters")
+        timeframes = doc.descendants(doc.ids.get("timeframe-chips"), "chip")
+        report.check(filters and "hidden" not in filters.attrs and
+                     Counter(item.attrs.get("data-filter-time") for item in timeframes)
+                     == Counter(("alle", "woche", "wochenende", "monat", "weihnachten")),
+                     "Z13", "termine.html braucht sichtbare Filter mit fünf Zeitraum-Chips.")
+        for event in eve:
+            row = doc.ids.get(f'termin-{event["id"]}')
+            search = row.attrs.get("data-search", "") if row else ""
+            report.check(all(token in search for token in ("24.12.", "24. dezember", "heiligabend")),
+                         "Z13", f'termine.html fehlt der Suchindex für Heiligabend bei {event["id"]}.')
+    if home:
+        directions = home.ids.get("next-service-directions")
+        report.check(directions and directions.tag == "a" and directions.inside(home.ids.get("next-service")),
+                     "Z13", "index.html fehlt der statische Anfahrtslink im Gottesdienst-Hinweis.")
+        for row in home.descendants(next((item for item in home.elements if item.has_class("week")), None), "event"):
+            report.check(row.attrs.get("data-start") and has_share_button(home, row),
+                         "Z13", f"index.html:{row.line} braucht Startzeit und Teilen für den Wochentermin.")
+        band = next((item for item in home.elements if item.has_class("christmas-band")), None)
+        report.check(bool(band) == bool(christmas), "Z13", "index.html zeigt die Weihnachtsübersicht bei vorhandenen Weihnachtsterminen.")
+        if band:
+            services = sorted((event for event in eve if event["category"] == "Gottesdienst"),
+                              key=lambda event: (event["start_iso"], event["venue"]))
+            check_event_rows(home, band, services, report, show_excerpt=False)
+            report.check(any(item.tag == "a" and item.attrs.get("href") == "termine.html?zeit=weihnachten"
+                             and item.inside(band) for item in home.elements),
+                         "Z13", "index.html fehlt der Link von der Weihnachtsübersicht zum Kalender.")
+
+
+def check_contact_phase_three(doc, report):
+    finder = doc.descendants(doc.ids.get("pfarraemter"), "district-finder")
+    districts = {"altstadt", "neustadt", "heuberg", "struth"}
+    options = [item for item in doc.elements if "data-district-filter" in item.attrs
+               and any(item.inside(group) for group in finder)]
+    cards = doc.descendants(doc.ids.get("pfarraemter"), "pastor-card")
+    report.check(len(finder) == 1 and all(is_action_button(item) for item in options)
+                 and Counter(item.attrs["data-district-filter"] for item in options) == Counter(districts | {"alle"})
+                 and Counter(item.attrs.get("data-district") for item in cards) == Counter(districts)
+                 and all(doc.descendants(card, "district-badge") for card in cards),
+                 "Z14", "kontakt.html braucht fünf Stadtteilfilter und vier Pfarramtskarten mit Stadtteil.")
+    locations = doc.ids.get("standorte")
+    pills = doc.descendants(locations, "map-pills")
+    buttons = doc.descendants(pills[0], "map-pill") if len(pills) == 1 else []
+    report.check(len(pills) == 1 and pills[0].attrs.get("role") == "group"
+                 and pills[0].attrs.get("aria-label") == "Standort direkt auswählen"
+                 and all(is_action_button(item) for item in buttons)
+                 and Counter(item.attrs.get("data-map-select") for item in buttons) == Counter(MAP_IDS),
+                 "Z14", "kontakt.html braucht fünf Standort-Buttons in .map-pills.")
+    hits = doc.descendants(locations, "map-hit")
+    report.check(len(hits) == 5
+                 and all(item.tag == "circle" and item.attrs.get("r") == "44" and item.attrs.get("fill") == "transparent"
+                         and item.parent and item.parent.has_class("map-spot") for item in hits)
+                 and Counter(item.parent.attrs.get("data-map-spot") for item in hits) == Counter(MAP_IDS),
+                 "Z14", "kontakt.html braucht je einen .map-hit in allen fünf Kartenmarkern.")
+
+
+def check_local_pages(documents, report):
+    legal = documents.get(DIST / "impressum.html")
+    if legal:
+        contents = [normalized(item.text()) for item in legal.elements if item.tag == "h2"]
+        report.check("Datenschutz" in contents and "Prüfvermerk zur Vorschau" in contents,
+                     "Z16", "impressum.html braucht Datenschutzhinweise und einen Prüfvermerk.")
+    not_found = documents.get(DIST / "404.html")
+    if not_found:
+        links = {
+            item.attrs.get("href") for item in not_found.elements
+            if item.tag == "a" and item.inside(not_found.ids.get("inhalt"))
+        }
+        report.check({"index.html", "termine.html", "kontakt.html"} <= links,
+                     "Z16", "404.html braucht Links zu Startseite, Terminen und Kontakt im Hauptinhalt.")
 
 
 def local_target(raw, source):
@@ -770,11 +1014,24 @@ def main():
     contact = documents.get(DIST / "kontakt.html")
     if contact:
         check_contact_upgrades(contact, report)
+        check_contact_phase_three(contact, report)
     check_ics(documents, events, report)
     check_calendar(documents, events, report)
+    check_detail_pages(documents, data, events, report)
+    check_calendar_phase_three(documents.get(DIST / "termine.html"), home, events, report)
+    check_local_pages(documents, report)
+    for filename, container_class in (("termine.html", "calendar-heading"), ("kontakt.html", "subhead")):
+        doc = documents.get(DIST / filename)
+        if doc:
+            report.check(any(is_action_button(item) and item.has_class("print-button")
+                             and "data-print-page" in item.attrs and item.parent
+                             and item.parent.has_class(container_class) for item in doc.elements),
+                         "Z14", f"{filename} fehlt der Druckbutton für die Übersicht.")
 
     favicon = DIST / "favicon.svg"
     report.check(favicon.is_file(), "Z5", "dist/favicon.svg fehlt.")
+    for asset in ("apple-touch-icon.png", "manifest.webmanifest", "img/og-eschwege.jpg"):
+        report.check((DIST / asset).is_file(), "Z11", f"dist/{asset} fehlt.")
     try:
         css = (DIST / "style.css").read_text(encoding="utf-8")
     except (OSError, UnicodeError) as error:
@@ -789,6 +1046,7 @@ def main():
     favicon_bytes = None
     for doc in list(documents.values()):
         check_semantics(doc, report)
+        check_page_shell(doc, report)
         assets = resources.document(doc)
         if doc.path.name == "index.html":
             site_files = assets | {doc.path}

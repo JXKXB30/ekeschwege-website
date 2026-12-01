@@ -346,3 +346,68 @@ Array of 7 objects (`id` values: `"taufe"`, `"konfirmation"`, `"trauung"`, `"bes
 - Embed `<script id="map-spots-data" type="application/json">[...5 spot objects with id, number, title, subtitle, address, hours_or_note, phone, phone_href, detail_url, detail_label, map_url...]</script>` inside `.map-card`.
 - Include `<div id="map-detail" class="map-detail" aria-live="polite">` pre-populated with spot #1 (`marktkirche`), updated by `site.js` on click or `Enter`/`Space` on any `[data-map-spot]` (marking active marker with `.is-active` and `aria-pressed="true"`).
 - Add `<button type="button" class="copy-button" data-copy-text="email@ekkw.de" aria-label="E-Mail-Adresse kopieren">Kopieren</button>` next to email addresses in `kontakt.html` (uses `navigator.clipboard.writeText` with fallback and shows `"Kopiert ✓"` for 2s).
+
+---
+
+## 5. Phase-3 Upgrade Contract (Button/Safari Fixes, Zero Media-Break, Creative Polish)
+
+### 5.1 Global Shell & Technical Fixes (all 12 HTML pages: 10 existing + `impressum.html` + `404.html`)
+- **Base URL:** Configurable via `SITE_BASE_URL` env var, defaulting to `https://jxkxb30.github.io/ekeschwege-website/`.
+- **Zero-CLS Inline `<head>` script** (before `<link rel="stylesheet">`):
+  `<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("ekeschwege_font_large")==="true")document.documentElement.classList.add("font-large");}catch{}</script>`
+- **Font Preloads (3 core Latin fonts):**
+  `fonts/plus-jakarta-sans-latin-wght-normal.woff2`, `fonts/newsreader-latin-wght-normal.woff2`, `fonts/newsreader-latin-wght-italic.woff2` with `<link rel="preload" as="font" type="font/woff2" crossorigin>`.
+- **Social / PWA Meta Tags on every page:**
+  - `<link rel="apple-touch-icon" href="apple-touch-icon.png">`
+  - `<link rel="manifest" href="manifest.webmanifest">`
+  - `og:title`, `og:description`, `og:type="website"`, `og:locale="de_DE"`, `og:url` (absolute), `og:image` (`<BASE_URL>img/og-eschwege.jpg`), `og:image:width="1200"`, `og:image:height="630"`, `twitter:card="summary_large_image"`.
+  - Structured data `<script type="application/ld+json">` (`Organization` on `index.html`, `Church` on the 4 church pages).
+- **Central Live Region (replaces per-button `aria-live`):**
+  `<div id="live-status" class="sr-only" role="status" aria-live="polite"></div>`
+- **Accessible Font Toggle (`#font-size-toggle`):**
+  - Visible text `A+` (`<span aria-hidden="true">A+</span>` or clear text) with `aria-label="A+ Größere Schrift"` (constant accessible name matching visible `A+`, toggling ONLY `aria-pressed="true"/"false"`, WCAG 2.5.3 compliant!).
+  - `html.font-large { font-size: 122%; }`
+- **Back-to-Top (`#back-to-top`):** Uses `.is-visible` class toggle (NOT `hidden` attribute fighting `[hidden] { display: none !important }`, so opacity fade works smoothly!) + `bottom: calc(1rem + env(safe-area-inset-bottom, 0px))` + focuses `#inhalt` cleanly.
+- **Footer:** Links to local `impressum.html` (instead of external `ekeschwege.de/impressum/`).
+- **All `<img>` tags** MUST carry explicit integer `width` and `height` attributes.
+- **All `tel:` links** MUST use international `+49` format (`tel:+49...`).
+
+### 5.2 Local Detail Modal (`<dialog id="detail-modal">`) & Zero Media-Break
+- Pages with events or posts (`index.html`, `termine.html`, 4 church pages) include:
+  - `<dialog id="detail-modal" class="detail-modal" aria-labelledby="detail-modal-title">` with `.detail-modal-inner`, `.detail-modal-head` (eyebrow `#detail-modal-eyebrow`, `<h2 id="detail-modal-title">`, `<button type="button" class="modal-close" data-close-modal aria-label="Dialog schließen">Schließen</button>`), `#detail-modal-meta`, `#detail-modal-body`, `#detail-modal-actions`.
+  - `<script id="events-detail-data" type="application/json">{ "<id>": { id, title, date_label, time_label, end_time, venue, church_slug, church_url, map_url, category, description, start_iso, end_iso, share_url, source_url } }</script>` (only events present on that page!).
+  - On `index.html`, also `<script id="posts-detail-data" type="application/json">{ "<id>": { id, title, date_label, category, body, source_url } }</script>`.
+- Clicking `<button type="button" class="event-trigger" data-open-event="<id>">` (inside `.event h3`) or `<button type="button" class="news-trigger" data-open-post="<id>">` (inside `.news-card h3`) opens `#detail-modal` locally!
+- Deep-linking: Visiting `termine.html#termin-<id>` opens `#detail-modal` directly for that event!
+- **All `.share-button` `data-share-url`** MUST be relative local URLs pointing to the new website (`termine.html#termin-<id>`), resolved by `site.js` via `new URL(rawUrl, location.href).href`! NEVER share `ekeschwege.de`!
+
+### 5.3 Homepage (`index.html`) Phase-3 Additions
+- **Church Cards (`#kirchen`):** `.church` uses `position: relative;` and `.church h3 a::after { content: ""; position: absolute; inset: 0; }` (stretched link!) so the entire card including `.church-cta` („Kirche entdecken →“) is clickable! Badge count matches exact `church_slug` count on the church page!
+- **Christmas Spotlight Band (`.christmas-band`):** Rendered right below `#next-service` whenever `events.json` contains Dec 24–26 services! Displays heading *„Heiligabend & Weihnachten in Eschwege“*, compact time-sorted table/grid of all **8 Heiligabend (24.12.) services** across the 4 churches (each with `.event-trigger`, `.ics-button`, `.share-button`), plus CTA `Alle Weihnachtstermine ansehen` -> `termine.html?zeit=weihnachten`.
+- **„Diese Woche“ (`.week`):** Each `.event` carries `data-start="<start_iso>"` (so `site.js` hides expired events gracefully) AND includes `.share-button` alongside `.ics-button` inside `.event-actions`.
+- **Spotlight (`#next-service`):** Renders `<a id="next-service-directions" class="text-link" href="...">Anfahrt zur Kirche</a>` statically in HTML (no JS DOM injection CLS!) and handles expired-all state cleanly.
+
+### 5.4 Smart Calendar 2.0 (`termine.html`) Phase-3 Additions
+- `#event-filters` rendered WITHOUT `hidden` attribute (CSS hides it ONLY via `html:not(.js) #event-filters { display: none; }` → 0 CLS!).
+- `#ort, #suche, .filters select` MUST have `font-size: max(1rem, 16px)` (prevents iOS Safari auto-zoom!).
+- Timeframe chips (`#timeframe-chips`): `alle` („Alle Termine“), `woche` („Diese Woche“), `wochenende` („Wochenende“), `monat` („Diesen Monat“), `weihnachten` („Weihnachten“, matches Dec 24–26!).
+- `data-search` on every `.event` includes German date tokens (`24.12.`, `24. dezember`) and seasonal keywords (`heiligabend`, `weihnachten` for Dec 24–26; `silvester` for Dec 31; `neujahr` for Jan 1) so searching `"Heiligabend"` matches all 8 Dec-24 services!
+- Visible Print Button in `.calendar-heading`: `<button type="button" class="button button-outline print-button" data-print-page>Übersicht drucken</button>`.
+
+### 5.5 Churches, Lebensstationen, Gemeindeleben & Kontakt Phase-3 Additions
+- **4 Church pages:** Add `.church-facts` (3-item fact strip from `church["facts"]`) in `.visit` and add direct `Anfahrt auf OpenStreetMap öffnen` link inside `.visit-data` under „Anfahrt & Barrierefreiheit“.
+- **`lebensstationen.html`:** Add `.emergency-box` inside `#seelsorge` with clickable TelefonSeelsorge links (`0800 111 0 111` / `0800 111 0 222`), clickable `tel:+4956513334690` in `#vermietung`, and `#patenschein` CTA -> `kontakt.html#bueros`.
+- **`gemeindeleben.html`:**
+  - Feature card `.music-lead-card` with `img/kantor-goellner.webp` (400×400) for Bezirkskantor Maximilian Göllner & Profilkantorin Juliane Baumann-Kremzow.
+  - Choir cards show `rehearsal`, `contact`, clickable `tel:+49...` & `mailto:` when present in `ministries.json`.
+  - 4 Kita cards show `.kita-tags` badges (`Krippe`, `Kita`, `Hort`), `places`, `lunch`, clickable `tel:+49...`, `mailto:` + `.copy-button`, and OpenStreetMap link.
+  - Klinikseelsorge card features `img/raum-der-stille.webp` (640×420) and clickable `tel:+495651821315`.
+- **`kontakt.html`:**
+  - `#pfarraemter` includes **interactive Stadtteil-Finder** (`.district-finder` with buttons `Alle`, `Altstadt`, `Neustadt`, `Heuberg`, `Struth` using `data-district-filter="..."`) highlighting matching `.pastor-card[data-district="..."]`!
+  - Each `.pastor-card` shows `.district-badge` (`Altstadt` etc.) and `.pastor-portraits` (circular portraits from `contacts.json` where available: Pfarramt 1, 2, 4).
+  - `#standorte` SVG markers each contain `<circle class="map-hit" r="44" fill="transparent"/>` for ≥ 44 px mobile touch targets, PLUS `<div class="map-pills" role="group" aria-label="Standort direkt auswählen">` with 5 `<button type="button" class="chip map-pill" data-map-select="<id>" aria-pressed="...">1 Marktkirche</button>` synchronized with the SVG markers!
+  - Visible `Übersicht drucken` button (`data-print-page`) in subhead/contact header.
+
+### 5.6 New Local Pages
+- `dist/impressum.html` – Local Impressum & Datenschutz page based on verified `ekeschwege.de` details with clear editorial notice for final parish review before go-live.
+- `dist/404.html` – Friendly German 404 page (`Seite nicht gefunden`) with quick buttons to Start, Termine and Kontakt.

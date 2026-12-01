@@ -1,0 +1,23 @@
+{
+  "name": "Evangelische Kirchengemeinde Eschwege",
+  "short_name": "Ev. Kirche Eschwege",
+  "description": "Gottesdienste, Termine, vier Kirchen, Gemeindeleben und Kontakte der Evangelischen Kirchengemeinde Eschwege.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#17271f",
+  "background_color": "#f7f5ee",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

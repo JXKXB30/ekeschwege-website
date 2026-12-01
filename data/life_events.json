@@ -72,7 +72,21 @@
     "contact_label": "Zuständiges Pfarramt",
     "contact_hint": "Im Klinikum Eschwege können Sie sich direkt an die Klinikseelsorge wenden oder das Pflegepersonal um Vermittlung bitten.",
     "action_label": "Pfarramt finden",
-    "action_href": "kontakt.html#pfarraemter"
+    "action_href": "kontakt.html#pfarraemter",
+    "emergency_contact": {
+      "title": "Sofortige Hilfe rund um die Uhr",
+      "text": "Die ökumenische TelefonSeelsorge ist kostenlos, anonym und 24 Stunden erreichbar.",
+      "numbers": [
+        {
+          "label": "0800 111 0 111",
+          "href": "+498001110111"
+        },
+        {
+          "label": "0800 111 0 222",
+          "href": "+498001110222"
+        }
+      ]
+    }
   },
   {
     "id": "patenschein",
@@ -87,7 +101,7 @@
     "contact_label": "Gemeindebüro in der Rosengasse 1",
     "contact_hint": "Das Gemeindebüro ist dienstags und donnerstags von 8:30 bis 12:30 Uhr geöffnet.",
     "action_label": "Zum Gemeindebüro",
-    "action_href": "kontakt.html"
+    "action_href": "kontakt.html#bueros"
   },
   {
     "id": "vermietung",
@@ -102,6 +116,8 @@
     "contact_label": "Kirchenbüro Ost, Kirchstr. 2 in Meinhard",
     "contact_hint": "Sie erreichen das Kirchenbüro Ost unter 05651 3334690.",
     "action_label": "Vermietung per E-Mail anfragen",
-    "action_href": "mailto:kirchenbuero.grebendorf@ekkw.de"
+    "action_href": "mailto:kirchenbuero.grebendorf@ekkw.de",
+    "contact_phone": "05651 3334690",
+    "contact_phone_href": "+4956513334690"
   }
 ]

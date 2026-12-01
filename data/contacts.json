@@ -22,7 +22,8 @@
     "phone": "",
     "phone_href": "",
     "email": "",
-    "map_url": "https://www.openstreetmap.org/search?query=Rosengasse%201%2C%2037269%20Eschwege"
+    "map_url": "https://www.openstreetmap.org/search?query=Rosengasse%201%2C%2037269%20Eschwege",
+    "fallback_note": "Außerhalb der Öffnungszeiten und bei telefonischen Rückfragen können Sie sich an eines der vier Pfarrämter wenden."
   },
   "kirchenbuero_ost": {
     "title": "Kirchenbüro Ost",
@@ -43,7 +44,16 @@
       "address": "Bei der Marktkirche 5, 37269 Eschwege",
       "phone": "05651 3588",
       "phone_href": "+4956513588",
-      "email": "pfarramt.eschwege1@ekkw.de"
+      "email": "pfarramt.eschwege1@ekkw.de",
+      "district": "Altstadt",
+      "portraits": [
+        {
+          "src": "img/pfarramt-repp-jost.webp",
+          "alt": "Pfarrerin Sieglinde Repp-Jost",
+          "width": 320,
+          "height": 320
+        }
+      ]
     },
     {
       "id": "pfarramt-2",
@@ -54,7 +64,16 @@
       "address": "Rosengasse 1, 37269 Eschwege",
       "phone": "05651 31164",
       "phone_href": "+49565131164",
-      "email": "pfarramt.eschwege2@ekkw.de"
+      "email": "pfarramt.eschwege2@ekkw.de",
+      "district": "Neustadt",
+      "portraits": [
+        {
+          "src": "img/pfarramt-rudolph.webp",
+          "alt": "Pfarrerin Anne Rudolph",
+          "width": 320,
+          "height": 320
+        }
+      ]
     },
     {
       "id": "pfarramt-3",
@@ -65,7 +84,9 @@
       "address": "Akazienweg 13, 37269 Eschwege",
       "phone": "05651 21881",
       "phone_href": "+49565121881",
-      "email": "pfarramt.eschwege3@ekkw.de"
+      "email": "pfarramt.eschwege3@ekkw.de",
+      "district": "Heuberg",
+      "portraits": []
     },
     {
       "id": "pfarramt-4",
@@ -76,7 +97,22 @@
       "address": "Rudolf-Clermont-Weg 1, 37269 Eschwege",
       "phone": "05651 21819",
       "phone_href": "+49565121819",
-      "email": "pfarramt.eschwege4@ekkw.de"
+      "email": "pfarramt.eschwege4@ekkw.de",
+      "district": "Struth",
+      "portraits": [
+        {
+          "src": "img/pfarramt-feller-duehr.webp",
+          "alt": "Pfarrerin Nicola Feller-Dühr",
+          "width": 320,
+          "height": 320
+        },
+        {
+          "src": "img/pfarramt-duehr.webp",
+          "alt": "Pfarrer Christoph Dühr",
+          "width": 320,
+          "height": 320
+        }
+      ]
     }
   ],
   "kirchenvorstand": {
@@ -101,5 +137,16 @@
       "Rainer Weniger"
     ],
     "official_url": "https://ekeschwege.de/kirchenvorstand/"
+  },
+  "impressum": {
+    "name": "Stadtkirche Eschwege",
+    "address": "Bei der Marktkirche 5, 37269 Eschwege",
+    "phone": "05651 3588",
+    "phone_href": "+4956513588",
+    "fax": "05651 3588",
+    "fax_href": "+4956513588",
+    "email": "pfarramt1.eschwege-stadtkirche@ekkw.de",
+    "source_url": "https://ekeschwege.de/impressum/",
+    "editorial_note": "Die Angaben stammen aus dem veröffentlichten Impressum der Stadtkirche Eschwege. Vor der Veröffentlichung sind die Anbieter- und Kontaktangaben sowie die Datenschutzhinweise für die seit dem 1. Januar 2025 zusammengeschlossene Kirchengemeinde zu prüfen und zu aktualisieren."
   }
 }

@@ -7,12 +7,29 @@
   <meta name="description" content="Gemeindebüros, Pfarrämter und Standorte der Evangelischen Kirchengemeinde Eschwege.">
   <meta name="theme-color" content="#17271f">
   <title>Kontakt · Evangelische Kirche in Eschwege</title>
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("ekeschwege_font_large")==="true")document.documentElement.classList.add("font-large");}catch{}</script>
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Kontakt · Evangelische Kirche in Eschwege">
+  <meta property="og:description" content="Gemeindebüros, Pfarrämter und Standorte der Evangelischen Kirchengemeinde Eschwege.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://jxkxb30.github.io/ekeschwege-website/kontakt.html">
+  <meta property="og:image" content="https://jxkxb30.github.io/ekeschwege-website/img/og-eschwege.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
   
     <header class="masthead">
       <div class="wrap bar">
@@ -21,8 +38,8 @@
           <span>Evangelische Kirche<span class="brand-town"> in Eschwege</span></span>
         </a>
         <div class="header-tools">
-          <button id="font-size-toggle" class="font-toggle" type="button" aria-pressed="false" aria-label="Schriftgröße vergrößern">A+</button>
-          <button id="nav-toggle" class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menü</button>
+          <button id="font-size-toggle" class="font-toggle" type="button" aria-pressed="false" aria-label="A+ Größere Schrift" title="Größere Schrift ein- oder ausschalten">A+</button>
+          <button id="nav-toggle" class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">Menü</button>
         </div>
         <nav id="site-nav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="termine.html">Termine</a><a href="index.html#kirchen">Kirchen</a><a href="lebensstationen.html">Für Sie da</a><a href="gemeindeleben.html">Gemeindeleben</a><a href="kontakt.html" class="button button-outline nav-cta" aria-current="page">Kontakt</a></nav>
       </div>
@@ -33,6 +50,7 @@
 <section class="wrap subhead">
   <h1>Kontakt, Pfarrämter &amp; Standorte</h1>
   <p>Hier finden Sie die Adressen und Ansprechpersonen für Ihr Anliegen.</p>
+  <button type="button" class="button button-outline print-button" data-print-page>Übersicht drucken</button>
 </section>
 <nav class="wrap anchor-pills" aria-label="Auf dieser Seite"><a href="#bueros">Gemeindebüros</a><a href="#pfarraemter">Pfarrämter</a><a href="#standorte">Standorte</a><a href="#kirchenvorstand">Kirchenvorstand</a></nav>
 <section id="bueros" class="section wrap" aria-label="Gemeindebüros">
@@ -41,7 +59,7 @@
     <article class="info-card">
       <h2>Gemeindebüro</h2>
       <address>Gemeindehaus Rosengasse<br>Rosengasse 1, 37269 Eschwege</address>
-      <p>Dienstag und Donnerstag, 8:30–12:30 Uhr</p><p>Das Gemeindebüro nimmt Anfragen zu Taufe, Trauung und Bestattung sowie zu Patenscheinen und Dimissorialen entgegen.</p><p>Leitung Pfr. Joachim Meister (bis September 2026). Zur aktuellen Geschäftsführung gibt das Gemeindebüro Auskunft.</p><p>Sekretariat Marina Fidora</p>
+      <p>Dienstag und Donnerstag, 8:30–12:30 Uhr</p><p>Das Gemeindebüro nimmt Anfragen zu Taufe, Trauung und Bestattung sowie zu Patenscheinen und Dimissorialen entgegen.</p><p>Außerhalb der Öffnungszeiten und bei telefonischen Rückfragen können Sie sich an eines der vier Pfarrämter wenden.</p><p>Leitung Pfr. Joachim Meister (bis September 2026). Zur aktuellen Geschäftsführung gibt das Gemeindebüro Auskunft.</p><p>Sekretariat Marina Fidora</p>
       <a class="text-link" href="https://www.openstreetmap.org/search?query=Rosengasse%201%2C%2037269%20Eschwege">Standort auf OpenStreetMap öffnen</a>
     </article>
     
@@ -55,28 +73,45 @@
 </section>
 <section id="pfarraemter" class="section wrap" aria-labelledby="pastors-title">
   <div class="section-header"><h2 id="pastors-title">Pfarrämter</h2></div>
+  <div class="district-finder" role="group" aria-label="Pfarramt nach Stadtteil finden"><button type="button" class="chip" data-district-filter="alle" aria-pressed="true">Alle</button><button type="button" class="chip" data-district-filter="altstadt" aria-pressed="false">Altstadt</button><button type="button" class="chip" data-district-filter="neustadt" aria-pressed="false">Neustadt</button><button type="button" class="chip" data-district-filter="heuberg" aria-pressed="false">Heuberg</button><button type="button" class="chip" data-district-filter="struth" aria-pressed="false">Struth</button></div>
   <div class="pastor-grid">
-    <article class="pastor-card" id="pfarramt-1">
-      <h3>Pfarramt 1</h3>
+    <article class="pastor-card" id="pfarramt-1" data-district="altstadt">
+      <div class="pastor-header">
+        <h3>Pfarramt 1</h3>
+        <span class="district-badge">Altstadt</span>
+      </div>
       <p>Bereich Marktkirche</p>
+      <div class="pastor-portraits"><img src="img/pfarramt-repp-jost.webp" alt="Pfarrerin Sieglinde Repp-Jost" width="320" height="320" loading="lazy" decoding="async"></div>
       <address>Pfarrerin Sieglinde Repp-Jost<br>Bei der Marktkirche 5, 37269 Eschwege<br><a href="tel:+4956513588">05651 3588</a><br><a href="mailto:pfarramt.eschwege1@ekkw.de">pfarramt.eschwege1@ekkw.de</a> <button type="button" class="copy-button" data-copy-text="pfarramt.eschwege1@ekkw.de" aria-label="E-Mail-Adresse pfarramt.eschwege1@ekkw.de kopieren">Kopieren</button></address>
       <a class="text-link" href="marktkirche.html">Marktkirche St. Dionys</a>
     </article>
-    <article class="pastor-card" id="pfarramt-2">
-      <h3>Pfarramt 2</h3>
+    <article class="pastor-card" id="pfarramt-2" data-district="neustadt">
+      <div class="pastor-header">
+        <h3>Pfarramt 2</h3>
+        <span class="district-badge">Neustadt</span>
+      </div>
       <p>Bereich Neustädter Kirche</p>
+      <div class="pastor-portraits"><img src="img/pfarramt-rudolph.webp" alt="Pfarrerin Anne Rudolph" width="320" height="320" loading="lazy" decoding="async"></div>
       <address>Pfarrerin Anne Rudolph<br>Rosengasse 1, 37269 Eschwege<br><a href="tel:+49565131164">05651 31164</a><br><a href="mailto:pfarramt.eschwege2@ekkw.de">pfarramt.eschwege2@ekkw.de</a> <button type="button" class="copy-button" data-copy-text="pfarramt.eschwege2@ekkw.de" aria-label="E-Mail-Adresse pfarramt.eschwege2@ekkw.de kopieren">Kopieren</button></address>
       <a class="text-link" href="neustaedter-kirche.html">Neustädter Kirche St. Katharina</a>
     </article>
-    <article class="pastor-card" id="pfarramt-3">
-      <h3>Pfarramt 3</h3>
+    <article class="pastor-card" id="pfarramt-3" data-district="heuberg">
+      <div class="pastor-header">
+        <h3>Pfarramt 3</h3>
+        <span class="district-badge">Heuberg</span>
+      </div>
       <p>Bereich Auferstehungskirche</p>
+      
       <address>Pfarrer Joachim Meister (bis September 2026). Auskunft zur aktuellen Vertretung gibt das Gemeindebüro.<br>Akazienweg 13, 37269 Eschwege<br><a href="tel:+49565121881">05651 21881</a><br><a href="mailto:pfarramt.eschwege3@ekkw.de">pfarramt.eschwege3@ekkw.de</a> <button type="button" class="copy-button" data-copy-text="pfarramt.eschwege3@ekkw.de" aria-label="E-Mail-Adresse pfarramt.eschwege3@ekkw.de kopieren">Kopieren</button></address>
       <a class="text-link" href="auferstehungskirche.html">Auferstehungskirche</a>
     </article>
-    <article class="pastor-card" id="pfarramt-4">
-      <h3>Pfarramt 4</h3>
+    <article class="pastor-card" id="pfarramt-4" data-district="struth">
+      <div class="pastor-header">
+        <h3>Pfarramt 4</h3>
+        <span class="district-badge">Struth</span>
+      </div>
       <p>Bereich Kreuzkirche</p>
+      <div class="pastor-portraits"><img src="img/pfarramt-feller-duehr.webp" alt="Pfarrerin Nicola Feller-Dühr" width="320" height="320" loading="lazy" decoding="async"><img src="img/pfarramt-duehr.webp" alt="Pfarrer Christoph Dühr" width="320" height="320" loading="lazy" decoding="async"></div>
       <address>Pfarrerin Nicola Feller-Dühr und Pfarrer Christoph Dühr<br>Rudolf-Clermont-Weg 1, 37269 Eschwege<br><a href="tel:+49565121819">05651 21819</a><br><a href="mailto:pfarramt.eschwege4@ekkw.de">pfarramt.eschwege4@ekkw.de</a> <button type="button" class="copy-button" data-copy-text="pfarramt.eschwege4@ekkw.de" aria-label="E-Mail-Adresse pfarramt.eschwege4@ekkw.de kopieren">Kopieren</button></address>
       <a class="text-link" href="kreuzkirche.html">Kreuzkirche</a>
     </article></div>
@@ -99,6 +134,7 @@
       <g class="map-spot is-active" role="button" tabindex="0" data-map-spot="marktkirche"
           aria-pressed="true" aria-label="Standort 1: Marktkirche St. Dionys auswählen"
           transform="translate(572 151)">
+        <circle class="map-hit" r="44" fill="transparent"/>
         <circle r="13" fill="#284c3c" stroke="#fffaf0" stroke-width="2"/>
         <text y="5" text-anchor="middle" fill="#fffaf0" font-size="14">1</text>
         <text x="19" y="6" fill="#20372c" font-size="16">Altstadt</text>
@@ -106,6 +142,7 @@
       <g class="map-spot" role="button" tabindex="0" data-map-spot="neustaedter-kirche"
           aria-pressed="false" aria-label="Standort 2: Neustädter Kirche St. Katharina auswählen"
           transform="translate(489 285)">
+        <circle class="map-hit" r="44" fill="transparent"/>
         <circle r="13" fill="#284c3c" stroke="#fffaf0" stroke-width="2"/>
         <text y="5" text-anchor="middle" fill="#fffaf0" font-size="14">2</text>
         <text x="19" y="6" fill="#20372c" font-size="16">Neustadt</text>
@@ -113,6 +150,7 @@
       <g class="map-spot" role="button" tabindex="0" data-map-spot="auferstehungskirche"
           aria-pressed="false" aria-label="Standort 3: Auferstehungskirche auswählen"
           transform="translate(82 264)">
+        <circle class="map-hit" r="44" fill="transparent"/>
         <circle r="13" fill="#284c3c" stroke="#fffaf0" stroke-width="2"/>
         <text y="5" text-anchor="middle" fill="#fffaf0" font-size="14">3</text>
         <text x="19" y="6" fill="#20372c" font-size="16">Heuberg</text>
@@ -120,6 +158,7 @@
       <g class="map-spot" role="button" tabindex="0" data-map-spot="kreuzkirche"
           aria-pressed="false" aria-label="Standort 4: Kreuzkirche auswählen"
           transform="translate(226 146)">
+        <circle class="map-hit" r="44" fill="transparent"/>
         <circle r="13" fill="#284c3c" stroke="#fffaf0" stroke-width="2"/>
         <text y="5" text-anchor="middle" fill="#fffaf0" font-size="14">4</text>
         <text x="19" y="6" fill="#20372c" font-size="16">Kreuzkirche</text>
@@ -127,11 +166,13 @@
       <g class="map-spot" role="button" tabindex="0" data-map-spot="gemeindehaus"
           aria-pressed="false" aria-label="Standort 5: Gemeindehaus Rosengasse auswählen"
           transform="translate(406 216)">
+        <circle class="map-hit" r="44" fill="transparent"/>
         <circle r="13" fill="#284c3c" stroke="#fffaf0" stroke-width="2"/>
         <text y="5" text-anchor="middle" fill="#fffaf0" font-size="14">5</text>
         <text x="19" y="6" fill="#20372c" font-size="16">Gemeindehaus Rosengasse</text>
       </g></g>
     </svg>
+    <div class="map-pills" role="group" aria-label="Standort direkt auswählen"><button type="button" class="chip map-pill" data-map-select="marktkirche" aria-pressed="true">1 Marktkirche</button><button type="button" class="chip map-pill" data-map-select="neustaedter-kirche" aria-pressed="false">2 Neustädter Kirche</button><button type="button" class="chip map-pill" data-map-select="auferstehungskirche" aria-pressed="false">3 Auferstehungskirche</button><button type="button" class="chip map-pill" data-map-select="kreuzkirche" aria-pressed="false">4 Kreuzkirche</button><button type="button" class="chip map-pill" data-map-select="gemeindehaus" aria-pressed="false">5 Gemeindehaus Rosengasse</button></div>
     <div id="map-detail" class="map-detail" aria-live="polite">
       <h3>Marktkirche St. Dionys</h3>
       <p>Altstadt</p>
@@ -168,11 +209,11 @@
         <a href="kontakt.html">Kontakt &amp; Pfarrämter</a>
       </nav>
       <nav aria-label="Rechtliches und Quellen">
-        <a href="https://ekeschwege.de/impressum/">Impressum &amp; Datenschutz</a>
+        <a href="impressum.html">Impressum &amp; Datenschutz</a>
         <a href="bildnachweise.html">Bildnachweise</a>
       </nav>
     </div>
-    <button id="back-to-top" class="back-to-top" type="button" aria-label="Nach oben scrollen" hidden>↑ Nach oben</button>
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Nach oben scrollen">↑ Nach oben</button>
   </footer>
 </body>
 </html>

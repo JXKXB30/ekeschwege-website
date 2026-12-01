@@ -7,12 +7,29 @@
   <meta name="description" content="Informationen und Kontakte für Lebensstationen und Anliegen.">
   <meta name="theme-color" content="#17271f">
   <title>Lebensstationen &amp; Anliegen · Evangelische Kirche in Eschwege</title>
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("ekeschwege_font_large")==="true")document.documentElement.classList.add("font-large");}catch{}</script>
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Lebensstationen &amp; Anliegen · Evangelische Kirche in Eschwege">
+  <meta property="og:description" content="Informationen und Kontakte für Lebensstationen und Anliegen.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://jxkxb30.github.io/ekeschwege-website/lebensstationen.html">
+  <meta property="og:image" content="https://jxkxb30.github.io/ekeschwege-website/img/og-eschwege.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
   
     <header class="masthead">
       <div class="wrap bar">
@@ -21,8 +38,8 @@
           <span>Evangelische Kirche<span class="brand-town"> in Eschwege</span></span>
         </a>
         <div class="header-tools">
-          <button id="font-size-toggle" class="font-toggle" type="button" aria-pressed="false" aria-label="Schriftgröße vergrößern">A+</button>
-          <button id="nav-toggle" class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menü</button>
+          <button id="font-size-toggle" class="font-toggle" type="button" aria-pressed="false" aria-label="A+ Größere Schrift" title="Größere Schrift ein- oder ausschalten">A+</button>
+          <button id="nav-toggle" class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">Menü</button>
         </div>
         <nav id="site-nav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="termine.html">Termine</a><a href="index.html#kirchen">Kirchen</a><a href="lebensstationen.html" aria-current="page">Für Sie da</a><a href="gemeindeleben.html">Gemeindeleben</a><a href="kontakt.html" class="button button-outline nav-cta">Kontakt</a></nav>
       </div>
@@ -33,6 +50,7 @@
 <section class="wrap subhead">
   <h1>Für Sie da · Lebensstationen &amp; Anliegen</h1>
   <p>Hier finden Sie die nächsten Schritte und den passenden Kontakt, wenn Sie ein Fest vorbereiten oder in einer schwierigen Zeit ein Gespräch suchen.</p>
+  
 </section>
 <nav class="wrap anchor-pills" aria-label="Auf dieser Seite"><a href="#taufe">Taufe</a><a href="#konfirmation">Konfirmation</a><a href="#trauung">Trauung</a><a href="#bestattung">Bestattung</a><a href="#seelsorge">Seelsorge</a><a href="#patenschein">Patenschein</a><a href="#vermietung">Vermietung</a></nav>
 <div class="section wrap life-detail-list">
@@ -44,8 +62,10 @@
     <div class="life-contact">
       <p><strong>Gemeindebüro in der Rosengasse 1 oder zuständiges Pfarramt</strong></p>
       <p>Das Gemeindebüro ist dienstags und donnerstags von 8:30 bis 12:30 Uhr geöffnet.</p>
+      
       <a class="button button-outline" href="kontakt.html#pfarraemter">Kontakt &amp; Pfarrämter ansehen</a>
     </div>
+    
   </article>
   <article id="konfirmation" class="life-card">
     <p class="eyebrow">Den eigenen Glauben entdecken</p>
@@ -55,8 +75,10 @@
     <div class="life-contact">
       <p><strong>Zuständiges Pfarramt</strong></p>
       <p>Dort erfährst du den Termin für die Anmeldung und für das erste Treffen.</p>
+      
       <a class="button button-outline" href="kontakt.html#pfarraemter">Pfarramt finden</a>
     </div>
+    
   </article>
   <article id="trauung" class="life-card">
     <p class="eyebrow">Segen für euren gemeinsamen Weg</p>
@@ -66,8 +88,10 @@
     <div class="life-contact">
       <p><strong>Gemeindebüro in der Rosengasse 1 oder zuständiges Pfarramt</strong></p>
       <p>Das Gemeindebüro ist dienstags und donnerstags von 8:30 bis 12:30 Uhr geöffnet.</p>
+      
       <a class="button button-outline" href="kontakt.html#pfarraemter">Kontakt &amp; Pfarrämter ansehen</a>
     </div>
+    
   </article>
   <article id="bestattung" class="life-card">
     <p class="eyebrow">Begleitung beim Abschied</p>
@@ -77,8 +101,10 @@
     <div class="life-contact">
       <p><strong>Zuständiges Pfarramt oder Gemeindebüro in der Rosengasse 1</strong></p>
       <p>Auch das Bestattungsunternehmen kann den Kontakt zum Pfarramt aufnehmen.</p>
+      
       <a class="button button-outline" href="kontakt.html#pfarraemter">Pfarramt finden</a>
     </div>
+    
   </article>
   <article id="seelsorge" class="life-card">
     <p class="eyebrow">Zeit zum Reden</p>
@@ -88,8 +114,15 @@
     <div class="life-contact">
       <p><strong>Zuständiges Pfarramt</strong></p>
       <p>Im Klinikum Eschwege können Sie sich direkt an die Klinikseelsorge wenden oder das Pflegepersonal um Vermittlung bitten.</p>
+      
       <a class="button button-outline" href="kontakt.html#pfarraemter">Pfarramt finden</a>
     </div>
+    
+    <aside class="emergency-box" aria-label="Sofortige Hilfe rund um die Uhr">
+      <h3>Sofortige Hilfe rund um die Uhr</h3>
+      <p>Die ökumenische TelefonSeelsorge ist kostenlos, anonym und 24 Stunden erreichbar.</p>
+      <ul><li><a href="tel:+498001110111">0800 111 0 111</a></li><li><a href="tel:+498001110222">0800 111 0 222</a></li></ul>
+    </aside>
   </article>
   <article id="patenschein" class="life-card">
     <p class="eyebrow">Ein Patenamt übernehmen</p>
@@ -99,8 +132,10 @@
     <div class="life-contact">
       <p><strong>Gemeindebüro in der Rosengasse 1</strong></p>
       <p>Das Gemeindebüro ist dienstags und donnerstags von 8:30 bis 12:30 Uhr geöffnet.</p>
-      <a class="button button-outline" href="kontakt.html">Zum Gemeindebüro</a>
+      
+      <a class="button button-outline" href="kontakt.html#bueros">Zum Gemeindebüro</a>
     </div>
+    
   </article>
   <article id="vermietung" class="life-card">
     <p class="eyebrow">Raum für Ihr Vorhaben</p>
@@ -110,8 +145,10 @@
     <div class="life-contact">
       <p><strong>Kirchenbüro Ost, Kirchstr. 2 in Meinhard</strong></p>
       <p>Sie erreichen das Kirchenbüro Ost unter 05651 3334690.</p>
+      <p><a href="tel:+4956513334690">05651 3334690</a></p>
       <a class="button button-outline" href="mailto:kirchenbuero.grebendorf@ekkw.de">Vermietung per E-Mail anfragen</a>
     </div>
+    
   </article></div>
   </main>
   <footer class="footer">
@@ -123,11 +160,11 @@
         <a href="kontakt.html">Kontakt &amp; Pfarrämter</a>
       </nav>
       <nav aria-label="Rechtliches und Quellen">
-        <a href="https://ekeschwege.de/impressum/">Impressum &amp; Datenschutz</a>
+        <a href="impressum.html">Impressum &amp; Datenschutz</a>
         <a href="bildnachweise.html">Bildnachweise</a>
       </nav>
     </div>
-    <button id="back-to-top" class="back-to-top" type="button" aria-label="Nach oben scrollen" hidden>↑ Nach oben</button>
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Nach oben scrollen">↑ Nach oben</button>
   </footer>
 </body>
 </html>
